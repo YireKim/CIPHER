@@ -1,0 +1,30 @@
+/* ─────────────────────────────────────────────────────
+ * 04-utilities/accessibility.css
+ * ───────────────────────────────────────────────────── */
+
+.skip-link {
+    position: absolute;
+    top: 0;
+    left: var(--gutter);
+    transform: translateY(-200%);
+    background: var(--accent);
+    color: var(--accent-ink);
+    padding: var(--sp-3) var(--sp-4);
+    font-family: var(--ff-mono);
+    font-size: var(--fs-sm);
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+    z-index: 1000;
+    transition: transform var(--t-fast);
+}
+.skip-link:focus {
+    transform: translateY(0);
+    outline: 0;
+}
+
+@media (prefers-contrast: more) {
+    :root {
+        --rule-soft: var(--rule);
+        --mute: var(--ink);
+    }
+}

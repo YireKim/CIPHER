@@ -1,0 +1,56 @@
+/* ─────────────────────────────────────────────────────
+ * 00-tokens/typography.css
+ * Font families, fluid type scale, and weight tokens.
+ * Scale uses clamp() so it breathes across MOBILE → ULTRAWIDE.
+ * ───────────────────────────────────────────────────── */
+
+:root {
+    /* Ghost custom-font hooks — admins can override heading/body fonts via the
+       Design panel. Defaults preserve CIPHER's typographic intent. */
+    --gh-font-heading: "Big Shoulders Display", "Pretendard Variable", "Pretendard",
+                       -apple-system, BlinkMacSystemFont, sans-serif;
+    --gh-font-body:    "Pretendard Variable", "Pretendard",
+                       -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+    /* Families — wired through Ghost's font variables so they remain overridable */
+    --ff-display: var(--gh-font-heading);
+    --ff-body:    var(--gh-font-body);
+    --ff-mono:    "JetBrains Mono", "SF Mono", "Cascadia Code", Consolas, monospace;
+
+    /* Weights (Pretendard supports 100-900; Big Shoulders 100-900) */
+    --fw-thin: 100;
+    --fw-light: 300;
+    --fw-regular: 400;
+    --fw-medium: 500;
+    --fw-semibold: 600;
+    --fw-bold: 700;
+    --fw-black: 900;
+
+    /* Fluid type scale — min @ MOBILE, max @ ULTRAWIDE
+       reference viewport: 320px → 2560px                       */
+    --fs-xs:    clamp(0.6875rem, 0.65rem + 0.18vw, 0.8125rem);  /* 11 → 13 */
+    --fs-sm:    clamp(0.75rem,  0.70rem + 0.25vw, 0.9375rem);   /* 12 → 15 */
+    --fs-base:  clamp(0.9375rem, 0.88rem + 0.30vw, 1.125rem);   /* 15 → 18 */
+    --fs-lg:    clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);    /* 18 → 22 */
+    --fs-xl:    clamp(1.5rem,   1.30rem + 1.00vw, 2.25rem);     /* 24 → 36 */
+    --fs-2xl:   clamp(2rem,     1.60rem + 2.00vw, 3.5rem);      /* 32 → 56 */
+    --fs-3xl:   clamp(2.75rem,  2.00rem + 3.75vw, 5.5rem);      /* 44 → 88 */
+    --fs-4xl:   clamp(4rem,     2.50rem + 7.50vw, 9rem);        /* 64 → 144 */
+    --fs-mega:  clamp(5rem,     2.80rem + 11.0vw, 14rem);       /* 80 → 224 — sequence numbers */
+
+    /* Line heights */
+    --lh-tight:   1.05;
+    --lh-snug:    1.20;
+    --lh-normal:  1.45;
+    --lh-relaxed: 1.65;
+
+    /* Tracking */
+    --ls-tight:  -0.04em;
+    --ls-snug:   -0.02em;
+    --ls-normal:  0;
+    --ls-wide:    0.05em;
+    --ls-mono:    0.08em;   /* labels, sys bar */
+
+    /* Optical sizing — Big Shoulders Display variable axis */
+    --display-width: 75;    /* condensed feel; range 100-200 */
+}

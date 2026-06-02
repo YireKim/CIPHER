@@ -1,0 +1,16 @@
+/* ─────────────────────────────────────────────────────
+ * 01-base/fonts.css
+ * Three families, loaded from CDN (no woff2 bundled yet).
+ *   · Pretendard Variable    — 한글 + 영문 body
+ *   · Big Shoulders Display  — English display (variable wght + wdth)
+ *   · JetBrains Mono         — labels, code, sys bar
+ *
+ * To self-host later: drop the .woff2 files into assets/fonts/ and
+ * replace the @import with @font-face rules pointing at /assets/fonts/.
+ * ───────────────────────────────────────────────────── */
+
+/* Pretendard — single variable file, covers 한글 + Latin */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+
+/* Big Shoulders Display + JetBrains Mono + Orbitron — Google Fonts variable */
+@import url("https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:opsz,wght@10..72,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Major+Mono+Display&family=Orbitron:wght@400..900&family=Share+Tech+Mono&display=swap");

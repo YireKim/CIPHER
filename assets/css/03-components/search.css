@@ -1,0 +1,192 @@
+/* ─────────────────────────────────────────────────────
+ * 03-components/search.css
+ *
+ *   Centered modal panel (NOT a fullscreen overlay).
+ *   Now uses <div role="dialog"> instead of <dialog> so the
+ *   browser UA styles can't pin it to the top-left of the
+ *   viewport with width: fit-content.
+ * ───────────────────────────────────────────────────── */
+
+/* ── Trigger in masthead ───────────────────────────── */
+.search-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-family: var(--ff-mono);
+    font-size: var(--fs-sm);
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+    color: var(--mute);
+    border: none;;
+    padding: var(--sp-2) var(--sp-3);
+    background: transparent;
+    cursor: pointer;
+    transition: border-color var(--t-fast), color var(--t-fast);
+}
+.search-trigger:hover,
+.search-trigger:focus-visible,
+.search-trigger[aria-expanded="true"] {
+    border-color: var(--accent);
+    color: var(--ink);
+    outline: none;
+}
+.search-trigger__kbd {
+    margin-left: var(--sp-2);
+    padding: 0 var(--sp-2);
+    background: var(--paper-2);
+    font-size: 10px;
+    border: 1px solid var(--rule-soft);
+}
+
+/* ── Backdrop (full-viewport overlay) ──────────────── */
+.search-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(10, 9, 8, 0.55);
+    backdrop-filter: blur(2px);
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 10vh var(--sp-4) var(--sp-4);
+    overflow-y: auto;
+}
+:root[data-theme="dark"] .search-modal {
+    background: rgba(0, 0, 0, 0.72);
+}
+.search-modal[data-open="true"] { display: flex; }
+
+/* ── Centered panel inside the backdrop ────────────── */
+.search-modal__panel {
+    width: 100%;
+    max-width: 640px;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    box-shadow: 0 0 8px var(--ink);
+    padding: var(--sp-4) var(--sp-4) var(--sp-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    max-height: calc(100vh - 20vh);
+    overflow: hidden;
+}
+
+/* ── Head row ──────────────────────────────────────── */
+.search-modal__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--ff-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+    color: var(--mute);
+    padding-bottom: var(--sp-2);
+    border-bottom: 1px dashed var(--rule-soft);
+}
+.search-modal__close {
+    font-family: var(--ff-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--ls-mono);
+    background: transparent;
+    border: 1px solid var(--rule);
+    padding: 2px var(--sp-2);
+    color: var(--ink);
+    cursor: pointer;
+}
+.search-modal__close:hover {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+/* ── Input ─────────────────────────────────────────── */
+.search-modal__input {
+    width: 100%;
+    height: 48px;
+    padding-inline: var(--sp-3);
+    font-family: var(--ff-mono);
+    font-weight: var(--fw-bold);
+    font-size: var(--fs-lg);
+    letter-spacing: var(--ls-snug);
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid var(--ink);
+    color: var(--ink);
+}
+.search-modal__input:focus {
+    outline: none;
+    border-bottom-color: var(--accent);
+}
+.search-modal__input::placeholder {
+    color: var(--mute);
+    font-weight: var(--fw-medium);
+}
+
+/* ── Results scroll area ───────────────────────────── */
+.search-modal__results {
+    overflow-y: auto;
+    flex: 1;
+    min-height: 0;
+}
+
+.search-modal__list {
+    display: flex;
+    flex-direction: column;
+}
+.search-modal__empty {
+    color: var(--mute);
+    font-family: var(--ff-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--ls-mono);
+    padding: var(--sp-4) 0;
+    margin: 0;
+}
+
+.search-result {
+    display: grid;
+    grid-template-columns: 18px 1fr auto;
+    gap: var(--sp-3);
+    padding: var(--sp-3) var(--sp-2);
+    border-bottom: 1px solid var(--rule-soft);
+    font-family: var(--ff-body);
+    align-items: baseline;
+    color: var(--ink);
+    text-decoration: none;
+    cursor: pointer;
+}
+.search-result:hover,
+.search-result:focus-visible {
+    background: var(--accent);
+    color: var(--accent-ink);
+    outline: none;
+    text-decoration: none;
+}
+.search-result:hover .search-result__channel,
+.search-result:focus-visible .search-result__channel { color: var(--accent-ink); opacity: 0.75; }
+
+.search-result__tx {
+    font-family: var(--ff-mono);
+    color: var(--signal);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+}
+.search-result__title {
+    font-size: var(--fs-base);
+    font-weight: var(--fw-medium);
+    line-height: 1.3;
+}
+.search-result__channel {
+    font-family: var(--ff-mono);
+    color: var(--mute);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: var(--ls-mono);
+}
+
+/* ── Mobile tightening ─────────────────────────────── */
+@media (--mobile-only) {
+    .search-modal { padding: 4vh var(--sp-3) var(--sp-3); }
+    .search-modal__panel { max-height: 92vh; padding: var(--sp-3); }
+    .search-modal__input { font-size: var(--fs-base); height: 44px; }
+}

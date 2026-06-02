@@ -1,0 +1,20 @@
+{{!< default}}
+
+<section class="page page-crop" style="text-align: center; padding-block: var(--section-y);">
+    <p class="section-label">// SIGNAL_LOST</p>
+    <h1 class="seq-num" style="margin-block: var(--sp-8);">{{statusCode}}</h1>
+    <h2 style="font-family: var(--ff-display); font-size: var(--fs-2xl); margin-bottom: var(--sp-4);">
+        {{#match statusCode "===" 404}}
+            TRANSMISSION_NOT_FOUND
+        {{else}}
+            UNEXPECTED_ERROR
+        {{/match}}
+    </h2>
+    <p style="color: var(--mute); max-width: 480px; margin: 0 auto var(--sp-8);">
+        {{message}}
+    </p>
+    <a class="read-btn read-btn--lg" href="{{@site.url}}">
+        <span>RETURN TO BASE</span>
+        <span class="read-btn__arrow">→</span>
+    </a>
+</section>

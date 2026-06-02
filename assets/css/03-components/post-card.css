@@ -1,0 +1,245 @@
+/* ─────────────────────────────────────────────────────
+ * 03-components/post-card.css
+ *
+ *   Brutalist post card.
+ *   – No outer box. A HEAVY top rule anchors the card.
+ *   – Hover inverts to ink, the TX number flips to accent.
+ *   – Three variants: protocol (default) / log / frame.
+ *
+ *   Container-query aware so the same card adapts in any slot.
+ * ───────────────────────────────────────────────────── */
+
+.card {
+    container: card / inline-size;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: transparent;
+    border: 0;
+    border-top: 3px solid var(--ink);
+    padding: var(--sp-4) 0 var(--sp-6);
+    color: var(--ink);
+    transition:
+        background var(--t-fast),
+        color var(--t-fast),
+        padding var(--t-fast),
+        margin var(--t-fast);
+}
+
+.card:hover {
+    background: var(--ink);
+    color: var(--paper);
+    padding-inline: var(--sp-4);
+    margin-inline: calc(-1 * var(--sp-4));
+}
+.card:hover .card__title,
+.card:hover .card__excerpt,
+.card:hover .card__channel,
+.card:hover .card__read,
+.card:hover .card__footer { color: var(--paper); }
+.card:hover .card__tx { color: var(--accent); }
+.card:hover .card__header { border-color: var(--rule-soft); }
+
+.card__link {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-bottom: 0;
+}
+
+.card__header {
+    display: flex;
+    align-items: baseline;
+    gap: var(--sp-3);
+    font-family: var(--ff-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+    color: var(--mute);
+    padding-bottom: var(--sp-3);
+    margin-bottom: var(--sp-3);
+    border: 0;
+}
+.card__tx       { color: var(--accent-ink); background: var(--accent); padding: 2px 6px; font-weight: var(--fw-bold); }
+.card__channel  { color: var(--ink); font-weight: var(--fw-medium); }
+.card__read     { margin-left: auto; color: var(--mute); }
+
+.card__title {
+    font-family: var(--ff-display);
+    font-weight: var(--fw-bold);
+    font-size: var(--fs-xl);
+    line-height: var(--lh-snug);
+    letter-spacing: var(--ls-snug);
+    color: var(--ink);
+    margin-bottom: var(--sp-3);
+    font-variation-settings: "wdth" 85;
+}
+.card__title:lang(ko) {
+    font-family: var(--ff-body);
+    font-variation-settings: normal;
+}
+
+.card__excerpt {
+    font-size: var(--fs-sm);
+    color: var(--mute);
+    line-height: var(--lh-normal);
+    margin-bottom: var(--sp-4);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.card__footer {
+    margin-top: auto;
+    padding-top: var(--sp-3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--sp-3);
+    font-family: var(--ff-mono);
+    font-size: var(--fs-xs);
+    color: var(--mute);
+    letter-spacing: var(--ls-mono);
+    border: 0;
+}
+
+/* ── LOG variant — essay, centered, no number ───── */
+.card--log {
+    border-top-color: var(--signal);
+    border-top-width: 3px;
+    padding: var(--sp-6) 0;
+    text-align: left;
+}
+.card--log .card__title {
+    font-family: var(--ff-body);
+    font-weight: var(--fw-bold);
+    font-size: var(--fs-2xl);
+    line-height: var(--lh-snug);
+    font-variation-settings: normal;
+}
+.card--log .card__tx { background: transparent; color: var(--signal); padding: 0; }
+.card--log .card__header { padding-bottom: var(--sp-2); }
+.card--log:hover .card__tx { background: transparent; color: var(--signal); }
+
+/* ── FRAME variant — poster card with blurred feature_image bg
+   The feature image is injected via inline `--card-bg` style on the
+   article, painted behind the content as a ::before pseudo-element
+   with heavy blur + dark gradient overlay. Title and TX float on top.
+
+   Colors here are *theme-locked* (raw hex, not tokens). The poster
+   surface is always a dark plate regardless of light/dark mode —
+   otherwise --paper/--ink flip and the title vanishes on the blurred
+   floor in dark mode. */
+.card--frame {
+    aspect-ratio: 3 / 4;
+    padding: var(--sp-5);
+    border: 0;
+    background-color: #0B0B0B;
+    color: #FFFBEA;
+    overflow: hidden;
+    isolation: isolate;
+    justify-content: space-between;
+    transition: transform var(--t-fast);
+}
+.card--frame::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: var(--card-bg, none);
+    background-size: contain;
+    background-position: center;
+    transform: scale(1.18);
+    filter: blur(24px) brightness(.55) saturate(1.2);
+    z-index: -2;
+    transition: transform var(--dur-slow) var(--ease-out),
+                filter var(--dur-slow) var(--ease-out);
+}
+.card--frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+        rgba(10, 9, 8, 0.10) 0%,
+        rgba(10, 9, 8, 0.40) 45%,
+        rgba(10, 9, 8, 0.85) 78%,
+        rgba(10, 9, 8, 0.97) 100%);
+    z-index: -1;
+}
+.card--frame:hover {
+    background: #0B0B0B;
+    color: #FFFBEA;
+    padding-inline: var(--sp-5);
+    margin-inline: 0;
+}
+.card--frame:hover::before {
+    transform: scale(1.25);
+    filter: blur(16px) brightness(0.7) saturate(1.6);
+}
+.card--frame .card__header {
+    color: #FFFBEA;
+    border: 0;
+    padding: 0;
+    margin: 0;
+}
+.card--frame .card__tx {
+    background: var(--accent);
+    color: var(--accent-ink);
+    padding: 2px 6px;
+    font-weight: var(--fw-bold);
+}
+.card--frame .card__title {
+    font-family: var(--ff-display);
+    font-weight: var(--fw-bold);
+    font-size: var(--fs-2xl);
+    line-height: var(--lh-snug);
+    color: #fffbea0d;
+    margin: 0;
+    font-variation-settings: "wdth" 85;
+}
+.card--frame .card__title:lang(ko) {
+    font-family: var(--ff-body);
+    font-variation-settings: normal;
+}
+.card--frame:hover .card__title,
+.card--frame:hover .card__header { color: #fffbea61; }
+.card--frame:hover .card__tx { background: var(--accent); color: var(--accent-ink); }
+.card--frame .card__excerpt { display: none; }
+.card--frame .ico-lock { color: #FFFBEA; }
+
+/* Posts with no feature image fall back to a flat ink poster */
+.card--frame--bare::before {
+    background: repeating-linear-gradient(
+        45deg,
+        transparent 0 18px,
+        rgba(255, 255, 255, 0.04) 18px 19px
+    );
+    filter: none;
+    transform: none;
+}
+
+/* ── Container query refinements ──────────────────
+   Card adapts to its own slot (sidebar vs grid).      */
+@container card (max-width: 280px) {
+    .card { padding-top: var(--sp-3); }
+    .card__title { font-size: var(--fs-lg); }
+    .card__excerpt { -webkit-line-clamp: 2; }
+}
+
+@container card (min-width: 480px) {
+    .card { padding-bottom: var(--sp-7); }
+    .card__title { font-size: var(--fs-2xl); }
+}
+
+/* ── [LOCKED] indicator for members-only / paid posts ── */
+.ico-lock {
+    font-family: var(--ff-mono);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--ls-mono);
+    color: var(--accent-3);
+    padding: 0 var(--sp-1);
+    border: 1px solid currentcolor;
+    line-height: 1;
+}
+.card:hover .ico-lock { color: var(--accent); }

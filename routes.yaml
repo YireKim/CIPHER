@@ -1,0 +1,53 @@
+# ─────────────────────────────────────────────────────────────
+#  CIPHER · routes.yaml
+#  Upload via Ghost Admin → Settings → Labs → Routes (YAML)
+#
+#  MODEL — one feed, many views
+#  ────────────────────────────
+#  · Every post lives in the root collection, so it gets a flat
+#    /{slug}/ permalink and shows in the home feed (index.hbs).
+#  · PROTOCOL / LOG / FRAME are *channels* — filtered, paginated
+#    lenses onto that one feed. They do not move posts off the
+#    feed, so a post appears on the home page AND in its channel.
+#  · ARCHIVE / PROJECTS are self-generating index pages (they build
+#    their own lists with {{#get}}), shipped here so the URLs work
+#    with zero setup.
+#  · Editable pages (COLOPHON, ABOUT, NOW …) are NOT routed here —
+#    create them as Ghost Pages and the matching page-<slug>.hbs is
+#    applied automatically (e.g. slug "colophon" → page-colophon.hbs).
+# ─────────────────────────────────────────────────────────────
+
+routes:
+
+  # ── Self-generating index pages ─────────────────────────────
+  /archive/:   page-archive     # every transmission, chronological
+  /projects/:  page-projects    # portfolio — renders posts tagged `project`
+
+  # ── Channels — filtered views of the single feed ────────────
+  /protocol/:
+    controller: channel
+    filter: "tag:dev"
+    template: tag-protocol      # engineering notes, writeups, retrospectives
+
+  /log/:
+    controller: channel
+    filter: "tag:essay"
+    template: tag-log           # personal essays, journal
+
+  /frame/:
+    controller: channel
+    filter: "tag:visual"
+    template: tag-frame         # photography, visual work
+
+collections:
+
+  # The single source of every post. The channels above are lenses
+  # onto this collection — nothing here is claimed away by them.
+  /:
+    permalink: /{slug}/
+    template: index
+    filter: "tag:-hash-hidden"
+
+taxonomies:
+  tag:    /tx/{slug}/           # tag archive    → tag.hbs
+  author: /op/{slug}/           # author archive → author.hbs

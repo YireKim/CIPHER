@@ -1,0 +1,21 @@
+{{!< default}}
+
+<section class="tag" data-channel="projects">
+
+    <header class="tag-head">
+        <p class="tag-head__channel">// CHANNEL · PROJECTS</p>
+        <h1 class="tag-head__title">Projects</h1>
+        <p class="tag-head__desc">진행 중이거나 종결된 작업들.<br/>Active and archived projects.</p>
+    </header>
+
+    <div class="tag-list">
+        {{#get "posts" filter="tag:project" limit="all" include="tags,authors" as |projects|}}
+            {{#foreach projects}}
+                {{> "components/post-card"}}
+            {{else}}
+                <p class="tag-head__desc">// NO_TRANSMISSIONS · tag a post with <code>project</code> in Ghost editor to populate this channel.</p>
+            {{/foreach}}
+        {{/get}}
+    </div>
+
+</section>

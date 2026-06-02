@@ -1,0 +1,20 @@
+{{!< default}}
+
+<section class="tag" data-channel="frame">
+
+    <header class="tag-head">
+        <p class="tag-head__channel">// CHANNEL · FRAME</p>
+        <h1 class="tag-head__title">Frame</h1>
+        <p class="tag-head__desc">사진, 비주얼 시리즈, 시각 작업물.<br/>Photography series and visual work.</p>
+        <p class="tag-head__count">{{pagination.total}} frames on file</p>
+    </header>
+
+    <div class="tag-list">
+        {{#foreach posts}}
+            {{> "components/post-card" variant="frame"}}
+        {{/foreach}}
+    </div>
+
+    {{> "components/pagination"}}
+
+</section>

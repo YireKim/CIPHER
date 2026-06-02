@@ -1,0 +1,31 @@
+/* ─────────────────────────────────────────────────────
+ * 03-components/theme-toggle.css
+ * Half-moon toggle — ◐ light / ◑ dark
+ * ───────────────────────────────────────────────────── */
+
+.theme-toggle {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    color: var(--mute);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    background: transparent;
+    padding: var(--sp-2);
+    transition: color var(--t-fast);
+}
+.theme-toggle:hover,
+.theme-toggle:focus-visible,
+.theme-toggle:active {
+    color: var(--ink);
+    outline: none;
+}
+.theme-toggle__icon { display: block; }
+
+[data-theme="dark"] .theme-toggle__icon::before { content: "◑"; }
+[data-theme="light"] .theme-toggle__icon::before,
+:not([data-theme]) .theme-toggle__icon::before { content: "◐"; }

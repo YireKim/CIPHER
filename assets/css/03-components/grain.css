@@ -1,0 +1,44 @@
+/* ─────────────────────────────────────────────────────
+ * 03-components/grain.css
+ *
+ *   Animated film-grain overlay. SVG `feTurbulence` whose
+ *   `seed` attribute is animated by SMIL — pattern morphs
+ *   slowly (~12fps), filmic rather than buzzy.
+ *
+ *   feColorMatrix `saturate=0` desaturates the turbulence so
+ *   we get clean grayscale dust (no hue shift on the page).
+ *   Light mode → multiply (dust on cream). Dark mode → screen
+ *   (phosphor on black).
+ *
+ *   Sized exactly to the viewport (inset: 0) — no CSS-shift
+ *   trick. The translate animation was exposing an unpainted
+ *   strip on the right edge of wide viewports.
+ *
+ *   Hidden under prefers-reduced-motion.
+ * ───────────────────────────────────────────────────── */
+
+.grain {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+
+    opacity: 0.16;
+    mix-blend-mode: multiply;
+}
+
+:root[data-theme="dark"] .grain {
+    opacity: 0.1;
+    mix-blend-mode: screen;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .grain {
+        opacity: 0.08;
+        mix-blend-mode: screen;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .grain { display: none; }
+}

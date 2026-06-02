@@ -1,0 +1,64 @@
+/* ─────────────────────────────────────────────────────
+ * 00-tokens/colors.css
+ *
+ *   CIPHER · ACID palette
+ *   ─────────────────────
+ *   60/30/10 split:
+ *     · 60% cream paper          (#F5F1DC)   — page surface
+ *     · 30% lime brand            (#B6F500)   — keys, chips, hover ink
+ *     · 10% electric purple point (#9E00FF)   — signals, alerts, marks
+ *
+ *   Sub greens (#A4DD00, #98CD00) act as quiet companions
+ *   to the main lime — used for state variants, secondary tags.
+ *
+ *   Components reference only the semantic tokens, never raw hex.
+ *   Dark-mode overrides live in 99-theme/dark.css.
+ * ───────────────────────────────────────────────────── */
+
+:root {
+    /* ── Surfaces (60% — cream family) ────────────── */
+    --ink:        #141210;   /* primary text, hard rules, ink                */
+    --paper:      #FFFBEA;   /* cream — page background                      */
+    --bone:       #FAF4DE;   /* deeper cream — alt panels, code blocks       */
+    --paper-2:    #F1E7C7;   /* sub-surface — meta strips, quiet cards       */
+    --paper-tint: rgba(10, 9, 8, 0.05);
+
+    /* ── Brand accent (30% — lime family) ─────────── */
+    --accent:      #B6F500;  /* main lime — primary key                      */
+    --accent-ink:  #141210;  /* ink on lime — black reads on acid green      */
+    --accent-2:    #A4DD00;  /* sub-lime 1 — secondary highlights            */
+    --accent-3:    #98CD00;  /* sub-lime 2 — deepest stable green            */
+
+    /* ── Point accent (10% — purple) ──────────────── */
+    --signal:      #B84AEF;  /* point purple — alerts, live, marks           */
+    --signal-ink:  #F5F1DC;  /* cream on purple                              */
+    --signal-2:    #9333D8;  /* deeper purple for hover/active states        */
+
+    /* ── Callout — softer purple panel ────────────── */
+    --callout:     #C04FFF;  /* lavender — for soft callout panels           */
+    --callout-ink: #141210;
+
+    /* ── Quiet hues ───────────────────────────────── */
+    --steel:      #5A5E61;   /* desaturated grey — sys meta                  */
+    --mute:       #7A7560;   /* dimmed body text on cream                    */
+    --rule:       #141210;   /* heavy rules                                  */
+    --rule-dim:   rgba(10, 9, 8, 0.08);   /* dimmed UI borders (idle state)   */
+    --rule-soft:  rgba(10, 9, 8, 0.18);
+    --rule-hair:  rgba(10, 9, 8, 0.10);
+
+    /* ── State ────────────────────────────────────── */
+    --warn:       var(--signal);
+    --ok:         var(--accent-3);
+    --pulse:      var(--signal);  /* live dot is PURPLE in this system       */
+}
+
+/* Explicit light scope (when user pins it) */
+:root[data-theme="light"] {
+    color-scheme: light;
+}
+
+/* ── Selection — lime band ────────────────────────── */
+::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+}

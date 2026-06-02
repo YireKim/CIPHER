@@ -1,0 +1,27 @@
+{{#if pagination.pages}}
+{{#match pagination.pages ">" 1}}
+<nav class="pagination" role="navigation" aria-label="Pagination">
+
+    {{#if pagination.prev}}
+        <a class="pagination__link" href="{{page_url pagination.prev}}">
+            <span aria-hidden="true">←</span> PREV_TX
+        </a>
+    {{else}}
+        <span class="pagination__link" aria-disabled="true"><span aria-hidden="true">←</span> PREV_TX</span>
+    {{/if}}
+
+    <span class="pagination__current">
+        {{pagination.page}} / {{pagination.pages}}
+    </span>
+
+    {{#if pagination.next}}
+        <a class="pagination__link" href="{{page_url pagination.next}}">
+            NEXT_TX <span aria-hidden="true">→</span>
+        </a>
+    {{else}}
+        <span class="pagination__link" aria-disabled="true">NEXT_TX <span aria-hidden="true">→</span></span>
+    {{/if}}
+
+</nav>
+{{/match}}
+{{/if}}

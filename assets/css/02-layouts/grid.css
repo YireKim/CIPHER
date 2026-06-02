@@ -1,0 +1,79 @@
+/* ─────────────────────────────────────────────────────
+ * 02-layouts/grid.css
+ * Page-level shell. Every template wraps in <div class="shell">
+ * which provides viewport-padded width.
+ * ───────────────────────────────────────────────────── */
+
+.shell {
+    width: 100%;
+    padding-inline: var(--gutter);
+    margin-inline: auto;
+    max-width: var(--max-ultrawide);
+}
+
+.shell--narrow {
+    max-width: calc(var(--max-prose) + var(--gutter) * 2);
+}
+
+.shell--content {
+    max-width: calc(var(--max-content) + var(--gutter) * 2);
+}
+
+.shell--wide {
+    max-width: calc(var(--max-wide) + var(--gutter) * 2);
+}
+
+/* Page-level vertical rhythm */
+.page-main {
+    padding-block: var(--block-y);
+}
+
+.section {
+    padding-block: var(--section-y);
+    position: relative;
+}
+
+.section + .section {
+    border-top: 1px solid var(--rule);
+}
+
+/* Bleed (full-width inside a constrained shell) */
+.bleed-right { margin-right: calc(50% - 50vw); }
+.bleed-left  { margin-left:  calc(50% - 50vw); }
+.bleed-full  { margin-inline: calc(50% - 50vw); }
+
+/* When .bleed-full is used inside .post (a 3-column CSS grid),
+   force the element to span all columns. Otherwise it gets
+   auto-placed into a narrow 1fr column and the margin trick
+   measures 50% of that narrow column, not of the article. */
+.post > .bleed-full,
+.post > figure.bleed-full {
+    grid-column: 1 / -1;
+}
+
+/* Flex helpers */
+.row { display: flex; gap: var(--sp-4); }
+.row--between { justify-content: space-between; }
+.row--center  { align-items: center; }
+.row--wrap    { flex-wrap: wrap; }
+
+/* Stack — vertical rhythm helper */
+.stack > * + * { margin-top: var(--sp-4); }
+.stack--lg > * + * { margin-top: var(--sp-8); }
+.stack--xl > * + * { margin-top: var(--sp-12); }
+
+/* Crop marks at section corners — pure CSS decoration */
+.has-crop {
+    position: relative;
+}
+.has-crop::before,
+.has-crop::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border: 1px solid var(--rule);
+    pointer-events: none;
+}
+.has-crop::before { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+.has-crop::after  { bottom: 0; right: 0; border-left: 0; border-top: 0; }

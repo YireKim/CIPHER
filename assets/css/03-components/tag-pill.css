@@ -1,0 +1,45 @@
+/* ─────────────────────────────────────────────────────
+ * 03-components/tag-pill.css
+ * ───────────────────────────────────────────────────── */
+
+.tag-pill {
+    display: inline-flex;
+    align-items: center;
+    height: 24px;
+    padding-inline: var(--sp-3);
+    border: 1px solid var(--rule);
+    font-family: var(--ff-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--ls-mono);
+    color: var(--ink);
+    background: transparent;
+    transition: border-color var(--t-fast), background var(--t-fast), color var(--t-fast);
+    text-transform: lowercase;
+    border-radius: 0;
+}
+.tag-pill::before {
+    content: "#";
+    color: var(--mute);
+    margin-right: 1px;
+}
+.tag-pill:hover {
+    border-color: var(--accent);
+    text-decoration: none;
+}
+
+.tag-pill[aria-current="true"],
+.tag-pill--active {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: var(--accent);
+}
+.tag-pill[aria-current="true"]::before,
+.tag-pill--active::before {
+    color: var(--accent-ink);
+}
+
+.tag-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+}

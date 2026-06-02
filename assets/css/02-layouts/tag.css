@@ -1,0 +1,64 @@
+/* ─────────────────────────────────────────────────────
+ * 02-layouts/tag.css
+ * Channel listing pages (PROTOCOL / LOG / FRAME / PROJECTS).
+ * Each channel shares this structure but tints the accent.
+ * ───────────────────────────────────────────────────── */
+
+.tag {
+    display: grid;
+    gap: var(--sp-12);
+    grid-template-columns: 1fr;
+}
+
+.tag-head {
+    display: grid;
+    gap: var(--sp-6);
+    padding-block: var(--block-y);
+    border-bottom: 1px solid var(--rule);
+}
+
+.tag-head__channel {
+    font-family: var(--ff-mono);
+    font-size: var(--fs-sm);
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+    color: var(--accent);
+}
+.tag-head__title {
+    font-size: var(--fs-3xl);
+    line-height: 0.92;
+}
+.tag-head__desc {
+    font-size: var(--fs-lg);
+    color: var(--mute);
+    max-width: var(--max-prose);
+}
+.tag-head__count {
+    font-family: var(--ff-mono);
+    font-size: var(--fs-sm);
+    color: var(--mute);
+    letter-spacing: var(--ls-mono);
+}
+
+/* ── Listing grid ─────────────────────────────── */
+.tag-list {
+    display: grid;
+    gap: var(--sp-6);
+    grid-template-columns: 1fr;
+}
+
+@media (--compact-up) {
+    .tag-list { grid-template-columns: repeat(2, 1fr); gap: var(--sp-8); }
+}
+@media (--wide-up) {
+    .tag-list { grid-template-columns: repeat(3, 1fr); gap: var(--sp-10); }
+}
+@media (--ultrawide-up) {
+    .tag-list { grid-template-columns: repeat(4, 1fr); gap: var(--sp-12); }
+}
+
+/* ── Channel accent overrides (data-channel attribute) ── */
+[data-channel="protocol"] { --accent-channel: var(--accent); }
+[data-channel="log"]      { --accent-channel: var(--accent); }
+[data-channel="frame"]    { --accent-channel: var(--accent); }
+[data-channel="projects"] { --accent-channel: var(--accent); }

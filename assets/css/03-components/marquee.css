@@ -1,0 +1,69 @@
+/* ─────────────────────────────────────────────────────
+ * 03-components/marquee.css
+ *
+ *   Top-of-masthead horizontal ticker. Two identical
+ *   `.marquee__group` blocks slide left together; the
+ *   keyframe translates the track exactly -50% so the
+ *   second group lands where the first started — no
+ *   visible seam.
+ *
+ *   Bold mono uppercase, dimmed via opacity so it reads
+ *   as ambient signage rather than chrome. Pointer-events
+ *   are off so the ticker can never intercept clicks.
+ *
+ *   Killed under prefers-reduced-motion.
+ * ───────────────────────────────────────────────────── */
+
+.marquee {
+    overflow: hidden;
+    border-bottom: 1px solid var(--rule-hair);
+    pointer-events: none;
+    user-select: none;
+}
+
+.marquee__track {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll 120s linear infinite;
+    will-change: transform;
+}
+
+.marquee__group {
+    display: inline-flex;
+    align-items: center;
+    padding-inline: var(--sp-4);
+    flex-shrink: 0;
+
+    font-family: "Share Tech Mono", var(--ff-mono);
+    font-weight: 400;
+    font-size: var(--fs-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    color: var(--ink);
+    opacity: 0.42;
+}
+
+.marquee__sep {
+    color: var(--rule-soft);
+}
+
+@keyframes marquee-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee__track { animation: none; }
+}
+
+/* Slightly dimmer in dark mode so it doesn't sparkle against deep paper */
+:root[data-theme="dark"] .marquee__group {
+    opacity: 0.36;
+}
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .marquee__group {
+        opacity: 0.36;
+    }
+}

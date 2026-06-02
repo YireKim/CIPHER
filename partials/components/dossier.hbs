@@ -1,0 +1,51 @@
+<div class="dossier">
+    <div class="dossier__head">DOSSIER</div>
+    <div class="dossier__body">
+
+        {{#if primary_author}}
+            <div class="dossier__row">
+                <span class="dossier__label">AUTH</span>
+                <span class="dossier__value"><a href="{{primary_author.url}}">{{primary_author.name}}</a></span>
+            </div>
+        {{/if}}
+
+        {{#if primary_tag}}
+            <div class="dossier__row">
+                <span class="dossier__label">CHAN</span>
+                <span class="dossier__value"><a href="{{primary_tag.url}}">{{primary_tag.name}}</a></span>
+            </div>
+        {{/if}}
+
+        <div class="dossier__row">
+            <span class="dossier__label">TIME</span>
+            <span class="dossier__value">{{date published_at format="YYYY.MM.DD · HH:mm"}} KST</span>
+        </div>
+
+        <div class="dossier__row">
+            <span class="dossier__label">STMP</span>
+            <span class="dossier__value">TX.{{date published_at format="YYMMDD"}}</span>
+        </div>
+
+        <div class="dossier__row">
+            <span class="dossier__label">READ</span>
+            <span class="dossier__value">{{reading_time}}</span>
+        </div>
+
+        {{#if tags}}
+            <div class="dossier__row">
+                <span class="dossier__label">TAGS</span>
+                <span class="dossier__value">
+                    {{#foreach tags}}<a href="{{url}}">#{{slug}}</a>{{#unless @last}} {{/unless}}{{/foreach}}
+                </span>
+            </div>
+        {{/if}}
+
+        {{#if updated_at}}
+            <div class="dossier__row">
+                <span class="dossier__label">REV</span>
+                <span class="dossier__value">{{date updated_at format="YYYY.MM.DD"}}</span>
+            </div>
+        {{/if}}
+
+    </div>
+</div>

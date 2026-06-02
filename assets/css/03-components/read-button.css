@@ -1,0 +1,48 @@
+/* ─────────────────────────────────────────────────────
+ * 03-components/read-button.css
+ * READ → CTA, animated arrow on hover
+ * ───────────────────────────────────────────────────── */
+
+.read-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-family: var(--ff-mono);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+    color: var(--ink);
+    border-bottom: 1px solid transparent;
+    transition: color var(--t-fast), border-color var(--t-fast);
+}
+.read-btn__arrow {
+    display: inline-block;
+    transform: translateX(0);
+    transition: transform var(--dur-base) var(--ease-sharp);
+}
+.read-btn:hover {
+    border-bottom-color: var(--accent);
+    text-decoration: none;
+}
+.read-btn:hover .read-btn__arrow {
+    transform: translateX(8px);
+}
+
+/* ── Large slab variant — brutalist CTA ─────────── */
+.read-btn--lg {
+    padding: var(--sp-4) var(--sp-7);
+    background: var(--ink);
+    color: var(--paper);
+    border: 0;
+    border-bottom: 0;
+    height: auto;
+    font-size: var(--fs-base);
+    font-weight: var(--fw-bold);
+}
+.read-btn--lg:hover {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-bottom-color: transparent;
+}
+.read-btn--lg:hover .read-btn__arrow { transform: translateX(8px); }

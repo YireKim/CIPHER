@@ -1,0 +1,246 @@
+/* ─────────────────────────────────────────────────────
+ * 03-components/newsletter.css
+ *
+ *   Flat operational block — no border, no card.
+ *   Yellow slab on light mode; the form sits inside as a
+ *   single dense row. The CTA button is ink-on-ink to give
+ *   it weight against the yellow background.
+ * ───────────────────────────────────────────────────── */
+
+.newsletter {
+    background: var(--accent);
+    color: var(--accent-ink);
+    padding: var(--sp-6) var(--sp-8);
+    border: 0;
+    position: relative;
+    display: grid;
+    gap: var(--sp-4) var(--sp-10);
+    grid-template-columns: 1fr;
+    align-items: end;
+}
+
+/* The newsletter-memory.js module hides the section via `section.hidden = true`.
+   The UA `[hidden] { display: none }` rule has lower specificity than the
+   `.newsletter { display: grid }` above, so without this explicit override
+   the hidden attribute is silently ignored and the section stays visible. */
+.newsletter[hidden] { display: none; }
+
+@media (--compact-up) {
+    .newsletter {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        padding: var(--sp-8) var(--sp-10);
+    }
+}
+
+@media (--wide-up) {
+    .newsletter {
+        padding: var(--sp-10) var(--sp-12);
+    }
+}
+
+.newsletter__label {
+    font-family: var(--ff-mono);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    margin-bottom: var(--sp-2);
+    opacity: 0.7;
+}
+.newsletter__label::before { content: "// "; opacity: 0.6; }
+
+.newsletter__title {
+    font-family: var(--ff-display);
+    font-weight: var(--fw-black);
+    font-size: clamp(1.4rem, 2vw, 2rem);
+    line-height: 0.98;
+    letter-spacing: var(--ls-tight);
+    margin: 0;
+    color: var(--accent-ink);
+    font-variation-settings: "wdth" 80;
+    text-transform: uppercase;
+    max-width: 20ch;
+}
+.newsletter__title:lang(ko) {
+    font-family: var(--ff-body);
+    text-transform: none;
+}
+
+.newsletter__desc {
+    color: var(--accent-ink);
+    opacity: 0.75;
+    font-size: var(--fs-sm);
+    margin-top: var(--sp-2);
+    max-width: 42ch;
+}
+
+/* ── Form column ────────────────────────────────── */
+.newsletter__lead { display: contents; }
+.newsletter__action { display: contents; }
+
+@media (--compact-up) {
+    .newsletter__lead   { display: block; align-self: end; }
+    .newsletter__action { display: block; align-self: end; }
+}
+
+.newsletter__form {
+    display: grid;
+    gap: var(--sp-2);
+    grid-template-columns: 1fr auto;
+    align-self: end;
+}
+
+@media (--mobile-only) {
+    .newsletter__form { grid-template-columns: 1fr; }
+}
+
+.newsletter__input {
+    height: 52px;
+    padding-inline: var(--sp-4);
+    font-family: var(--ff-mono);
+    font-size: var(--fs-base);
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid var(--accent-ink);
+    color: var(--accent-ink);
+    width: 100%;
+}
+.newsletter__input::placeholder { color: var(--accent-ink); opacity: 0.45; }
+.newsletter__input:focus {
+    outline: 0;
+    background: rgba(10, 9, 8, 0.06);
+}
+
+.newsletter__submit {
+    height: 52px;
+    padding-inline: var(--sp-7);
+    background: var(--ink);
+    color: var(--accent);
+    font-family: var(--ff-mono);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+    border: 0;
+    transition:
+        background var(--t-fast),
+        color var(--t-fast),
+        transform var(--t-fast);
+    cursor: pointer;
+}
+.newsletter__submit:hover {
+    background: var(--signal);
+    color: var(--signal-ink);
+    transform: translateX(2px);
+}
+
+.newsletter__consent {
+    margin-top: var(--sp-3);
+    font-size: var(--fs-xs);
+    color: var(--accent-ink);
+    opacity: 0.55;
+    font-family: var(--ff-mono);
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+}
+
+/* ── State machinery ──────────────────────────────
+   Ghost's members.min.js adds .loading / .success / .error
+   classes to the <form data-members-form> element itself.
+   We use :has() to bubble that state up to the .newsletter
+   container so siblings (consent, error, success line) can
+   respond. */
+.newsletter__form.loading .newsletter__submit::after { content: " ⟳"; }
+
+.newsletter:has(.newsletter__form.success) .newsletter__form,
+.newsletter:has(.newsletter__form.success) .newsletter__consent,
+.newsletter:has(.newsletter__form.success) .newsletter__error { display: none; }
+.newsletter:has(.newsletter__form.success) .newsletter__success {
+    display: block;
+}
+
+.newsletter__success {
+    font-family: var(--ff-mono);
+    color: var(--ink);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+}
+.newsletter__success:lang(ko) {
+    font-family: var(--ff-body);
+    letter-spacing: normal;
+    text-transform: none;
+}
+.newsletter__success::before { content: "✓ "; }
+
+/* Ghost writes failure text into [data-members-error] automatically */
+.newsletter__error {
+    margin-top: var(--sp-2);
+    font-family: var(--ff-mono);
+    font-size: var(--fs-xs);
+    color: var(--accent-3);
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+    min-height: 1em;
+}
+.newsletter__error:lang(ko) {
+    font-family: var(--ff-body);
+    letter-spacing: normal;
+    text-transform: none;
+}
+.newsletter__error:empty { display: none; }
+
+/* ── Recall button — placeholder shown when newsletter-memory.js
+   suppresses a [data-newsletter] block. Sits in the same outer
+   .section slot as the original block, so vertical rhythm doesn't
+   collapse. Intentionally discreet (dashed border, mute color). */
+.newsletter-recall {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: var(--sp-3) var(--sp-4);
+    background: transparent;
+    color: var(--mute);
+    border: 1px dashed var(--rule-soft);
+    font-family: var(--ff-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+    text-align: left;
+    cursor: pointer;
+    transition: color var(--t-fast), border-color var(--t-fast);
+}
+.newsletter-recall:hover {
+    color: var(--ink);
+    border-color: var(--ink);
+}
+.newsletter-recall:lang(ko) {
+    font-family: var(--ff-body);
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+/* ── Inline variant (footer) — transparent, no background ── */
+.newsletter--inline {
+    background: transparent;
+    color: var(--ink);
+    padding: 0;
+    grid-template-columns: 1fr;
+}
+.newsletter--inline .newsletter__title,
+.newsletter--inline .newsletter__label { color: var(--ink); }
+.newsletter--inline .newsletter__input {
+    background: transparent;
+    border-bottom-color: var(--ink);
+    color: var(--ink);
+}
+.newsletter--inline .newsletter__input::placeholder { color: var(--mute); }
+.newsletter--inline .newsletter__submit {
+    background: var(--accent);
+    color: var(--accent-ink);
+}
+.newsletter--inline .newsletter__submit:hover {
+    background: var(--ink);
+    color: var(--accent);
+}

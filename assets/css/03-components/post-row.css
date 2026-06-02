@@ -1,0 +1,91 @@
+/* ─────────────────────────────────────────────────────
+ * 03-components/post-row.css
+ *
+ *   The minimal transmission row used on the home page and
+ *   archive. Date / channel / title / read-time in a single
+ *   grid. Hover paints the row lime — no shadow, no border
+ *   tricks. Stacks to two lines on mobile.
+ * ───────────────────────────────────────────────────── */
+
+.post-rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.post-row + .post-row {
+    border-top: 1px solid var(--rule-hair);
+}
+
+.post-row__link {
+    display: grid;
+    grid-template-columns: 88px 88px minmax(0, 1fr) auto;
+    column-gap: var(--sp-4);
+    align-items: baseline;
+    padding: var(--sp-4) var(--sp-3);
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 0;
+    margin-inline: calc(-1 * var(--sp-3));
+    transition: background var(--t-fast), color var(--t-fast);
+}
+.post-row__link:hover,
+.post-row__link:focus-visible {
+    background: var(--accent);
+    color: var(--accent-ink);
+    outline: none;
+    text-decoration: none;
+}
+.post-row__link:hover .post-row__date,
+.post-row__link:hover .post-row__channel,
+.post-row__link:hover .post-row__read,
+.post-row__link:focus-visible .post-row__date,
+.post-row__link:focus-visible .post-row__channel,
+.post-row__link:focus-visible .post-row__read {
+    color: var(--accent-ink);
+}
+
+.post-row__date,
+.post-row__channel,
+.post-row__read {
+    font-family: var(--ff-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+    color: var(--mute);
+    font-weight: var(--fw-medium);
+    white-space: nowrap;
+}
+
+.post-row__channel {
+    color: var(--ink);
+    font-weight: var(--fw-bold);
+}
+
+.post-row__title {
+    font-family: var(--ff-body);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-medium);
+    line-height: 1.35;
+    color: inherit;
+    min-width: 0;
+}
+
+/* ── Mobile — two-row stack ───────────────────────── */
+@media (max-width: 640px) {
+    .post-row__link {
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            "date    read"
+            "title   title"
+            "channel channel";
+        row-gap: var(--sp-1);
+        column-gap: var(--sp-3);
+    }
+    .post-row__date    { grid-area: date; }
+    .post-row__read    { grid-area: read; }
+    .post-row__title   { grid-area: title; font-size: var(--fs-base); }
+    .post-row__channel { grid-area: channel; font-size: 10px; opacity: 0.85; }
+}

@@ -1,0 +1,208 @@
+/* ─────────────────────────────────────────────────────
+ * 03-components/masthead.css
+ *
+ *   Minimal top bar. Not sticky — scrolls away with the page
+ *   like a print masthead. Thin hairline rule beneath. The
+ *   brand mark is a tiny lime square; the name sits beside it
+ *   in display weight.
+ * ───────────────────────────────────────────────────── */
+
+.masthead {
+    background: var(--paper);
+    position: static;
+}
+
+.masthead__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    padding-top: var(--sp-4);
+}
+
+/* ── Brand ────────────────────────────────────────── */
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-3);
+    font-family: var(--ff-display);
+    font-weight: var(--fw-black);
+    font-size: var(--fs-base);
+    letter-spacing: var(--ls-tight);
+    text-transform: uppercase;
+    color: var(--ink);
+    border-bottom: 0;
+}
+.brand:hover { color: var(--ink); border-bottom: 0; }
+
+.brand__mark {
+    width: 12px;
+    height: 12px;
+    background: var(--accent);
+    flex-shrink: 0;
+}
+
+.brand__motto {
+    display: none;
+    font-family: var(--ff-mono);
+    font-size: var(--fs-xs);
+    color: var(--mute);
+    font-weight: var(--fw-regular);
+    letter-spacing: var(--ls-mono);
+    margin-left: var(--sp-3);
+    padding-left: var(--sp-3);
+    border-left: 1px solid var(--rule-hair);
+}
+@media (min-width: 720px) { .brand__motto { display: inline; } }
+
+/* ── Nav (renders Ghost's {{navigation}} → <ul class="nav"><li><a>) ─── */
+.masthead__nav {
+    display: none;
+    font-family: var(--ff-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+}
+@media (min-width: 720px) { .masthead__nav { display: block; } }
+
+.masthead__nav ul.nav {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.masthead__nav ul.nav li { margin: 0; padding: 0; }
+
+.masthead__nav ul.nav a {
+    color: var(--mute);
+    border-bottom: 0;
+    transition: color var(--t-fast);
+    text-decoration: none;
+}
+.masthead__nav ul.nav a:hover { color: var(--ink); border-bottom: 0; text-decoration: none; }
+
+.masthead__nav ul.nav .nav-current a {
+    color: var(--ink);
+}
+.masthead__nav ul.nav .nav-current a::before {
+    content: "// ";
+    color: var(--accent-3);
+}
+
+/* ── Actions ──────────────────────────────────────── */
+.masthead__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+}
+
+/* ── Portal trigger (sign-in / account) ─────────────── */
+.portal-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-family: var(--ff-mono);
+    font-size: var(--fs-sm);
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+    color: var(--mute);
+    border: 0;
+    padding: var(--sp-2) var(--sp-3);
+    background: transparent;
+    cursor: pointer;
+    text-decoration: none;
+    transition: color var(--t-fast);
+}
+.portal-trigger:hover,
+.portal-trigger:focus-visible {
+    color: var(--ink);
+    border-bottom: 0;
+    outline: none;
+}
+
+/* ── Mobile hamburger ─────────────────────────────── */
+.masthead__menu {
+    display: inline-flex;
+    width: 32px;
+    height: 32px;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 0;
+    color: var(--ink);
+    cursor: pointer;
+}
+@media (min-width: 720px) { .masthead__menu { display: none; } }
+
+/* ── Mobile nav overlay (toggled by JS) ───────────── */
+.nav-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--paper);
+    z-index: 100;
+    padding: var(--sp-12) var(--gutter);
+    display: none;
+    flex-direction: column;
+    gap: var(--sp-6);
+    overflow-y: auto;
+}
+.nav-overlay[data-open="true"] { display: flex; }
+
+.nav-overlay__close {
+    align-self: flex-end;
+    font-family: var(--ff-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+    background: transparent;
+    border: 0;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.nav-overlay__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+    margin-top: var(--sp-8);
+    counter-reset: nav-num;
+}
+
+/* Ghost renders {{navigation}} as <ul class="nav"><li><a> — flatten it
+   into our overlay layout and number items via CSS counter (replaces
+   the old data-num attribute since the helper doesn't expose it). */
+.nav-overlay__list ul.nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.nav-overlay__list ul.nav li { margin: 0; padding: 0; }
+
+.nav-overlay__list ul.nav a {
+    font-family: var(--ff-display);
+    font-weight: var(--fw-black);
+    font-size: clamp(2rem, 8vw, 3rem);
+    line-height: 1;
+    letter-spacing: var(--ls-tight);
+    text-transform: uppercase;
+    color: var(--ink);
+    display: flex;
+    align-items: baseline;
+    gap: var(--sp-4);
+    border-bottom: 0;
+    text-decoration: none;
+}
+.nav-overlay__list ul.nav a::before {
+    counter-increment: nav-num;
+    content: "0" counter(nav-num);
+    font-family: var(--ff-mono);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-regular);
+    color: var(--mute);
+    letter-spacing: var(--ls-mono);
+}

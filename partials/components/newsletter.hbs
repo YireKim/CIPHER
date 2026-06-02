@@ -1,0 +1,46 @@
+{{!--
+    Newsletter signup. Hidden when:
+      · membership is turned off site-wide, OR
+      · the visitor is a logged-in member who already subscribed
+        (@member.subscribed === true).
+    Still shown for anonymous visitors AND logged-in members who
+    haven't subscribed yet. Client-side memory (see modules/
+    newsletter-memory.js) hides it for 30 days after a successful
+    submit on this browser, with an escape hatch to summon it back.
+--}}
+{{#if @site.members_enabled}}
+{{#unless @member.subscribed}}
+<section class="newsletter" data-newsletter>
+
+    <div class="newsletter__lead">
+        <p class="newsletter__label">{{#if @custom.newsletter_label}}{{@custom.newsletter_label}}{{else}}JOIN_TRANSMISSION{{/if}}</p>
+        <h2 class="newsletter__title">새 송신이 도착할 때마다 알림 받기</h2>
+        <p class="newsletter__desc">
+            Subscribe to receive new transmissions in your inbox — code, essays, frames. No spam.
+        </p>
+    </div>
+
+    <div class="newsletter__action">
+        <form class="newsletter__form" data-members-form="signup">
+            <input
+                class="newsletter__input"
+                type="email"
+                name="email"
+                data-members-email
+                placeholder="{{t "Your email address"}}"
+                required
+                autocomplete="email"
+            />
+            <button class="newsletter__submit" type="submit">
+                {{t "Subscribe"}} <span aria-hidden="true">→</span>
+            </button>
+        </form>
+        <p class="newsletter__consent">▢ Consent to receive transmissions.</p>
+        <p class="newsletter__error" data-members-error></p>
+        <p class="newsletter__success" hidden>{{t "Subscribed!"}}</p>
+    </div>
+
+</section>
+{{/unless}}
+{{/if}}
+

@@ -1,0 +1,24 @@
+{{!< default}}
+
+{{#author}}
+<section class="tag" data-channel="operator">
+
+    <header class="tag-head">
+        <p class="tag-head__channel">// OPERATOR_FILE</p>
+        <h1 class="tag-head__title">{{name}}</h1>
+        {{#if bio}}
+            <p class="tag-head__desc">{{bio}}</p>
+        {{/if}}
+        <p class="tag-head__count">{{count.posts}} transmissions authored</p>
+    </header>
+
+    <div class="tag-list">
+        {{#foreach posts}}
+            {{> "components/post-card"}}
+        {{/foreach}}
+    </div>
+
+    {{> "components/pagination"}}
+
+</section>
+{{/author}}

@@ -1,0 +1,67 @@
+/* ─────────────────────────────────────────────────────
+ * 03-components/lightbox.css
+ *
+ *   Fullscreen image viewer for Visual-template posts.
+ *   Uses native <dialog> for ESC handling + backdrop.
+ *   Brutalist: square close button in accent yellow,
+ *   no fancy transitions — just appear / disappear.
+ * ───────────────────────────────────────────────────── */
+
+/* Click affordance — only Visual posts opt into the zoom */
+.post--visual img {
+    cursor: zoom-in;
+}
+
+.lightbox {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--paper);
+    width: 100vw;
+    height: 100vh;
+    max-width: 100vw;
+    max-height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    place-items: center;
+}
+
+.lightbox[open] {
+    display: grid;
+}
+
+.lightbox::backdrop {
+    background: rgba(10, 9, 8, 0.94);
+}
+
+.lightbox__img {
+    display: block;
+    max-width: calc(100vw - var(--sp-12));
+    max-height: calc(100vh - var(--sp-12));
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    cursor: zoom-out;
+}
+
+.lightbox__close {
+    position: fixed;
+    top: var(--sp-4);
+    right: var(--sp-4);
+    z-index: 10;
+    background: var(--accent);
+    color: var(--accent-ink);
+    border: 0;
+    padding: var(--sp-2) var(--sp-3);
+    font-family: var(--ff-mono);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background var(--t-fast), color var(--t-fast);
+}
+.lightbox__close:hover {
+    background: var(--signal);
+    color: var(--signal-ink);
+}

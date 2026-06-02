@@ -1,0 +1,64 @@
+/* ─────────────────────────────────────────────────────
+ * 00-tokens/spacing.css
+ * Spacing scale (multiples of 4px base unit) + gutter & container tokens.
+ * ───────────────────────────────────────────────────── */
+
+:root {
+    /* Static spacing */
+    --sp-0:  0;
+    --sp-1:  4px;
+    --sp-2:  8px;
+    --sp-3:  12px;
+    --sp-4:  16px;
+    --sp-6:  24px;
+    --sp-8:  32px;
+    --sp-10: 40px;
+    --sp-12: 48px;
+    --sp-14: 56px;
+    --sp-16: 64px;
+    --sp-20: 80px;
+    --sp-24: 96px;
+    --sp-32: 128px;
+    --sp-40: 160px;
+    --sp-48: 192px;
+
+    /* Fluid section padding (vertical) — dense */
+    --section-y: clamp(28px, 3vw, 56px);
+    --block-y:   clamp(20px, 2vw, 36px);
+
+    /* Page horizontal gutters per viewport */
+    --gutter-mobile:    20px;
+    --gutter-compact:   40px;
+    --gutter-wide:      72px;
+    --gutter-ultrawide: 120px;
+
+    --gutter: var(--gutter-mobile);
+
+    /* Containers (max-widths) */
+    --max-text:       62ch;          /* body copy */
+    --max-prose:      720px;         /* essay column */
+    --max-content:    1280px;        /* main column on COMPACT/WIDE */
+    --max-wide:       1800px;        /* WIDE outer */
+    --max-ultrawide:  2400px;        /* ULTRAWIDE outer */
+
+    /* Radius — kept minimal; CIPHER is largely orthogonal */
+    --radius-0: 0;
+    --radius-1: 2px;
+    --radius-2: 4px;
+
+    /* Border weights */
+    --bw-hair: 1px;
+    --bw-rule: 1px;
+    --bw-bold: 2px;
+    --bw-heavy: 4px;
+}
+
+@media (min-width: 1024px) {
+    :root { --gutter: var(--gutter-compact); }
+}
+@media (min-width: 1440px) {
+    :root { --gutter: var(--gutter-wide); }
+}
+@media (min-width: 2560px) {
+    :root { --gutter: var(--gutter-ultrawide); }
+}

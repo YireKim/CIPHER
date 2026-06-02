@@ -1,0 +1,24 @@
+{{!< default}}
+
+{{#tag}}
+<section class="tag" data-channel="{{slug}}">
+
+    <header class="tag-head">
+        <p class="tag-head__channel">// CHANNEL · {{slug}}</p>
+        <h1 class="tag-head__title">{{name}}</h1>
+        {{#if description}}
+            <p class="tag-head__desc">{{description}}</p>
+        {{/if}}
+        <p class="tag-head__count">{{count.posts}} transmissions on file</p>
+    </header>
+
+    <div class="tag-list">
+        {{#foreach posts}}
+            {{> "components/post-card"}}
+        {{/foreach}}
+    </div>
+
+    {{> "components/pagination"}}
+
+</section>
+{{/tag}}

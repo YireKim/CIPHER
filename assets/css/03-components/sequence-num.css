@@ -1,0 +1,27 @@
+/* ─────────────────────────────────────────────────────
+ * 03-components/sequence-num.css
+ * Massive numerals — used as decorative anchors throughout
+ * ───────────────────────────────────────────────────── */
+
+.seq-num {
+    display: inline-block;
+    font-family: var(--ff-display);
+    font-weight: var(--fw-black);
+    font-size: var(--fs-mega);
+    line-height: 0.82;
+    letter-spacing: var(--ls-tight);
+    color: var(--accent);
+    font-variation-settings: "wdth" 70;
+}
+
+.seq-num--outline {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--accent);
+    text-stroke: 2px var(--accent);
+}
+
+.seq-num--small {
+    font-size: var(--fs-3xl);
+}
+
+.seq-num--ink { color: var(--ink); }

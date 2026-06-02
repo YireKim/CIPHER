@@ -1,0 +1,20 @@
+{{!< default}}
+
+<section class="tag" data-channel="log">
+
+    <header class="tag-head">
+        <p class="tag-head__channel">// CHANNEL · LOG</p>
+        <h1 class="tag-head__title">Log</h1>
+        <p class="tag-head__desc">개인 일지, 에세이, 짧은 단편.<br/>Personal journal, essays, short pieces.</p>
+        <p class="tag-head__count">{{pagination.total}} entries on file</p>
+    </header>
+
+    <div class="tag-list">
+        {{#foreach posts}}
+            {{> "components/post-card" variant="log"}}
+        {{/foreach}}
+    </div>
+
+    {{> "components/pagination"}}
+
+</section>

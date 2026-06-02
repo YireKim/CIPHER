@@ -1,0 +1,45 @@
+{{!< default}}
+
+<div class="home-min">
+
+    {{#match pagination.page 1}}
+        <header class="home-min__hero">
+            <span class="home-min__sig">
+                <span class="home-min__dot" aria-hidden="true"></span>
+                <span>SIG_LIVE · {{date format="YYYY.MM.DD"}}</span>
+            </span>
+            {{#if @site.description}}
+                <p class="home-min__motto">{{@site.description}}</p>
+            {{/if}}
+        </header>
+    {{else}}
+        <header class="home-min__hero home-min__hero--paged">
+            <span class="home-min__sig">
+                <span>// PAGE {{pagination.page}} {{t "of"}} {{pagination.pages}}</span>
+            </span>
+        </header>
+    {{/match}}
+
+    <section class="home-min__section">
+        <header class="home-min__section-head">
+            <span class="home-min__label">// TRANSMISSIONS</span>
+            <a class="home-min__see-all" href="/archive/">FULL ARCHIVE →</a>
+        </header>
+
+        <ol class="post-rows">
+            {{#foreach posts}}
+                {{> "components/post-row"}}
+            {{/foreach}}
+        </ol>
+    </section>
+
+    {{#if pagination.next}}
+        <nav class="home-min__more" aria-label="Pagination">
+            <a class="home-min__more-link" href="{{page_url pagination.next}}">
+                LOAD OLDER TRANSMISSIONS
+                <span aria-hidden="true">↓</span>
+            </a>
+        </nav>
+    {{/if}}
+
+</div>

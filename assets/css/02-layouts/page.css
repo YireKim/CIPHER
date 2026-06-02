@@ -1,0 +1,58 @@
+/* ─────────────────────────────────────────────────────
+ * 02-layouts/page.css
+ * Static page layout (about, now, colophon, reading…)
+ * Prose-first; reading column with optional sidebar nav.
+ * ───────────────────────────────────────────────────── */
+
+.page {
+    display: grid;
+    gap: var(--sp-10);
+    grid-template-columns: 1fr;
+    /* Ghost's {{post_class}} on <article class="page ..."> injects .post,
+       which sets a 3-column grid-template-areas. Without this reset, the
+       areas leak through and auto-place .page-head/.page-body side by side. */
+    grid-template-areas: none;
+}
+
+.page-head {
+    padding-block: var(--block-y);
+    border-bottom: 1px solid var(--rule);
+}
+.page-head__kicker {
+    font-family: var(--ff-mono);
+    font-size: var(--fs-sm);
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+    color: var(--mute);
+    margin-bottom: var(--sp-3);
+}
+.page-head__title { font-size: var(--fs-3xl); }
+.page-head__desc {
+    margin-top: var(--sp-4);
+    color: var(--mute);
+    font-size: var(--fs-lg);
+    max-width: var(--max-prose);
+}
+
+.page-body {
+    max-width: var(--max-prose);
+    font-size: var(--fs-base);
+    line-height: var(--lh-relaxed);
+}
+.page-body > * + * { margin-top: var(--sp-6); }
+
+/* WIDE up — optional TOC sidebar */
+@media (--wide-up) {
+    .page--with-toc {
+        grid-template-columns: 1fr 220px;
+        gap: var(--sp-16);
+    }
+    .page--with-toc .page-head { grid-column: 1 / -1; }
+    .page--with-toc .page-toc {
+        position: sticky;
+        top: var(--sp-16);
+        align-self: start;
+        font-family: var(--ff-mono);
+        font-size: var(--fs-sm);
+    }
+}

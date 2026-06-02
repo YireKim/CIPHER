@@ -1,0 +1,34 @@
+{{!< default}}
+
+{{#post}}
+
+<article class="post post--visual" data-tx="{{id}}" data-channel="frame">
+
+    <header class="post-head">
+        <div class="post-head__meta">
+            <span class="post-head__tx">FRAME.{{date published_at format="YYMMDD"}}</span>
+            <span aria-hidden="true">·</span>
+            <span class="post-head__channel">VISUAL</span>
+        </div>
+
+        <h1 class="post-head__title">{{title}}</h1>
+
+        {{#if custom_excerpt}}
+            <p class="post-head__excerpt">{{custom_excerpt}}</p>
+        {{/if}}
+    </header>
+
+    {{!-- Feature image intentionally omitted — it serves as the
+          blurred poster background on /tag/frame/ cards only. --}}
+
+    <div class="post-body prose">
+        {{content}}
+    </div>
+
+    <div class="post-tail">
+        {{> "components/end-of-tx"}}
+    </div>
+
+</article>
+
+{{/post}}

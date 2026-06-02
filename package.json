@@ -1,0 +1,112 @@
+{
+    "name": "cipher",
+    "description": "CIPHER — a brutalist editorial Ghost theme for a developer blog.",
+    "version": "1.0.0",
+    "private": false,
+    "engines": {
+        "ghost": ">=5.0.0"
+    },
+    "license": "MIT",
+    "author": {
+        "name": "Yire Eli",
+        "email": "dlfp2004@gmail.com"
+    },
+    "keywords": [
+        "ghost",
+        "theme",
+        "ghost-theme",
+        "brutalist",
+        "editorial"
+    ],
+    "config": {
+        "posts_per_page": 12,
+        "image_sizes": {
+            "xxs": {
+                "width": 80
+            },
+            "xs": {
+                "width": 150
+            },
+            "s": {
+                "width": 320
+            },
+            "m": {
+                "width": 720
+            },
+            "l": {
+                "width": 1200
+            },
+            "xl": {
+                "width": 1800
+            },
+            "xxl": {
+                "width": 2560
+            }
+        },
+        "card_assets": true,
+        "custom": {
+            "site_motto": {
+                "type": "text",
+                "default": "DEV.LOG.",
+                "description": "Sub-mark text under CIPHER brand (e.g. NOTHING · EVERYTHING, DEV.LOG.)"
+            },
+            "sys_serial": {
+                "type": "text",
+                "default": "SN.0001-CIPHER",
+                "description": "Serial number printed in footer barcode area."
+            },
+            "show_tx_numbers": {
+                "type": "boolean",
+                "default": true,
+                "description": "Render TX.NNNN transmission numbers on post cards."
+            },
+            "default_mode": {
+                "type": "select",
+                "options": [
+                    "LIGHT (paper + yellow)",
+                    "DARK (charcoal + magenta)",
+                    "SYSTEM"
+                ],
+                "default": "SYSTEM",
+                "description": "Initial color mode before user toggles."
+            },
+            "newsletter_label": {
+                "type": "text",
+                "default": "JOIN_TRANSMISSION",
+                "description": "Header label for the newsletter signup block."
+            },
+            "theme_version": {
+                "type": "text",
+                "default": "0.1",
+                "description": "Theme version shown in the footer (e.g. 0.1, 1.0-beta)."
+            }
+        }
+    },
+    "scripts": {
+        "dev": "gulp",
+        "build": "gulp build",
+        "pretest": "gulp zip",
+        "test": "gscan -z dist/cipher.zip",
+        "test:ci": "gscan -z dist/cipher.zip --fatal --verbose",
+        "zip": "gulp zip"
+    },
+    "devDependencies": {
+        "@tryghost/shared-theme-assets": "2.7.0",
+        "autoprefixer": "10.5.0",
+        "beeper": "3.0.0",
+        "cssnano": "8.0.1",
+        "gscan": "6.2.1",
+        "gulp": "5.0.1",
+        "gulp-concat": "2.6.1",
+        "gulp-livereload": "4.0.2",
+        "gulp-postcss": "10.0.0",
+        "gulp-uglify": "3.0.2",
+        "gulp-zip": "6.1.0",
+        "ordered-read-streams": "2.0.0",
+        "postcss": "8.5.15",
+        "postcss-custom-media": "12.0.1",
+        "postcss-easy-import": "4.0.0",
+        "postcss-preset-env": "11.3.0",
+        "pump": "3.0.4"
+    }
+}

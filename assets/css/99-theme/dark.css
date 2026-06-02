@@ -1,0 +1,82 @@
+/* ─────────────────────────────────────────────────────
+ * 99-theme/dark.css
+ *
+ *   Dark mode — ACID terminal.
+ *   Cream → ink. The lime and purple stay vivid against
+ *   true black: acid green pops harder, purple deepens to
+ *   a UV-lamp glow.
+ *
+ *   Applied via [data-theme="dark"] on <html>
+ *   or @media (prefers-color-scheme: dark) when no override is set.
+ * ───────────────────────────────────────────────────── */
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --ink:        #F5F1DC;   /* cream becomes the text                       */
+    --paper:      #0B0B0B;   /* near-true black                              */
+    --bone:       #121212;   /* alt surface, faint green cast                */
+    --paper-2:    #1A1A1A;   /* sub-surface                                  */
+    --paper-tint: rgba(255, 250, 220, 0.04);
+
+    --accent:      #B6F500;  /* lime stays vivid on black                    */
+    --accent-ink:  #050505;
+    --accent-2:    #A4DD00;
+    --accent-3:    #98CD00;
+
+    --signal:      #C04FFF;  /* purple lifts to a UV glow                    */
+    --signal-ink:  #050505;
+    --signal-2:    #9E00FF;
+
+    --callout:     #C04FFF;
+    --callout-ink: #050505;
+
+    --steel:       #7A7E81;
+    --mute:        #908A75;
+
+    --rule:      #D8D2BE;
+    --rule-dim:  rgba(245, 241, 220, 0.05);
+    --rule-soft: rgba(245, 241, 220, 0.12);
+    --rule-hair: rgba(245, 241, 220, 0.08);
+
+    --warn:        var(--signal);
+    --ok:          var(--accent);
+    --pulse:       var(--signal);
+}
+
+/* Fallback when user has not pinned a mode and OS is dark */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        color-scheme: dark;
+
+        --ink:        #F5F1DC;
+        --paper:      #0B0B0B;
+        --bone:       #0E120A;
+        --paper-2:    #161B0E;
+        --paper-tint: rgba(255, 250, 220, 0.04);
+
+        --accent:      #B6F500;
+        --accent-ink:  #050505;
+        --accent-2:    #A4DD00;
+        --accent-3:    #98CD00;
+
+        --signal:      #C04FFF;
+        --signal-ink:  #050505;
+        --signal-2:    #9E00FF;
+
+        --callout:     #C04FFF;
+        --callout-ink: #050505;
+
+        --steel:       #7A7E81;
+        --mute:        #908A75;
+
+        --rule:      #D8D2BE;
+        --rule-dim:  rgba(245, 241, 220, 0.05);
+        --rule-soft: rgba(245, 241, 220, 0.12);
+        --rule-hair: rgba(245, 241, 220, 0.08);
+
+        --warn:        var(--signal);
+        --ok:          var(--accent);
+        --pulse:       var(--signal);
+    }
+}

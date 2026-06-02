@@ -1,0 +1,158 @@
+/* ─────────────────────────────────────────────────────
+ * 02-layouts/home.css
+ *
+ *   Minimal single-column home.
+ *   Inspired by thatedchao.com — narrow column, generous
+ *   vertical rhythm, reverse-chronological text rows.
+ *   cypher flavour comes from mono `// LABELS`, the small purple
+ *   SIG_LIVE dot, and the lime hover slab on each row.
+ * ───────────────────────────────────────────────────── */
+
+.home-min {
+    display: grid;
+    gap: clamp(40px, 5vw, 80px);
+    padding-block: clamp(48px, 6vw, 96px) clamp(64px, 8vw, 128px);
+    max-width: var(--max-prose);
+    margin-inline: auto;
+    width: 100%;
+}
+
+/* ── Hero ──────────────────────────────────────────── */
+.home-min__hero {
+    display: grid;
+    gap: var(--sp-3);
+    padding-bottom: clamp(16px, 2vw, 32px);
+}
+
+.home-min__sig {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-family: var(--ff-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+    color: var(--mute);
+    align-self: start;
+}
+.home-min__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--signal);
+    box-shadow: 0 0 6px var(--signal);
+    animation: home-min-pulse 1200ms ease-in-out infinite;
+    flex-shrink: 0;
+}
+@keyframes home-min-pulse {
+    0%, 100% { opacity: 0.45; transform: scale(0.85); }
+    50%      { opacity: 1;    transform: scale(1); }
+}
+
+.home-min__title {
+    font-family: var(--ff-display);
+    font-weight: var(--fw-black);
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    line-height: 0.95;
+    letter-spacing: var(--ls-tight);
+    text-transform: uppercase;
+    font-variation-settings: "wdth" 85;
+    color: var(--ink);
+    margin: 0;
+}
+.home-min__title:lang(ko) {
+    font-family: var(--ff-body);
+    text-transform: none;
+    font-variation-settings: normal;
+}
+
+.home-min__motto {
+    font-family: var(--ff-mono);
+    font-size: var(--fs-sm);
+    color: var(--mute);
+    letter-spacing: 0.02em;
+    margin: 0;
+    max-width: 52ch;
+    line-height: 1.5;
+}
+
+/* ── Section heads ─────────────────────────────────── */
+.home-min__section { display: grid; gap: var(--sp-4); }
+
+.home-min__section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    padding-bottom: var(--sp-2);
+    border-bottom: 1px solid var(--rule-soft);
+}
+
+.home-min__label {
+    font-family: var(--ff-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+    color: var(--mute);
+    font-weight: var(--fw-medium);
+}
+
+.home-min__see-all {
+    font-family: var(--ff-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 0;
+    transition: color var(--t-fast);
+}
+.home-min__see-all:hover { color: var(--accent-3); }
+
+/* ── Channels line ─────────────────────────────────── */
+.home-min__channels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2) var(--sp-6);
+    font-family: var(--ff-mono);
+    font-size: var(--fs-sm);
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+    padding-top: var(--sp-3);
+}
+.home-min__channels a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+    transition: border-color var(--t-fast), color var(--t-fast);
+}
+.home-min__channels a:hover {
+    border-bottom-color: var(--accent);
+    color: var(--ink);
+}
+
+/* ── "Load older" footer link ──────────────────────── */
+.home-min__more {
+    margin-top: clamp(24px, 3vw, 48px);
+    display: flex;
+    justify-content: center;
+}
+.home-min__more-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-3);
+    font-family: var(--ff-mono);
+    font-size: var(--fs-sm);
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    border: 1px solid var(--ink);
+    padding: var(--sp-3) var(--sp-4);
+    transition: background var(--t-fast), color var(--t-fast);
+}
+.home-min__more-link:hover {
+    background: var(--ink);
+    color: var(--paper);
+}

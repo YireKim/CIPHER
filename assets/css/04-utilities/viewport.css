@@ -1,0 +1,16 @@
+/* ─────────────────────────────────────────────────────
+ * 04-utilities/viewport.css
+ * Show/hide helpers per viewport mode
+ * ───────────────────────────────────────────────────── */
+
+.is-mobile-only    { display: none; }
+.is-compact-up     { display: none; }
+.is-wide-up        { display: none; }
+.is-ultrawide-up   { display: none; }
+
+@media (--mobile-only)   { .is-mobile-only { display: revert; } }
+@media (--compact-up)    { .is-compact-up { display: revert; } }
+@media (--wide-up)       { .is-wide-up { display: revert; } }
+@media (--ultrawide-up)  { .is-ultrawide-up { display: revert; } }
+
+@media (--not-mobile)    { .is-mobile-only { display: none; } }

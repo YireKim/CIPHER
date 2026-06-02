@@ -1,0 +1,15 @@
+<footer class="footer" role="contentinfo">
+    <div class="shell footer__bottom">
+        <span class="footer__barcode">
+            {{> "decorative/barcode"}}
+            <span>{{#if @custom.sys_serial}}{{@custom.sys_serial}}{{else}}SN.0001-CIPHER{{/if}}</span>
+        </span>
+        <span class="footer__links">
+            <a href="{{@site.url}}/rss/">RSS</a>
+            <a href="/author/">AUTHOR</a>
+            <a href="/archive/">ARCHIVE</a>
+            <a href="/colophon/">COLOPHON</a>
+        </span>
+        <span>© {{date now format="YYYY"}} {{@site.title}} · v{{#if @custom.theme_version}}{{@custom.theme_version}}{{else}}0.1{{/if}}</span>
+    </div>
+</footer>

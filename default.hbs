@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="{{@site.locale}}" data-theme="">
+<head>
+
+    {{!-- ── Basic meta ────────────────────────────────────── --}}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="theme-color" content="#0B0B0B" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F5F1DC" media="(prefers-color-scheme: light)" />
+
+    <title>{{meta_title}}</title>
+
+    {{!-- ── Preconnect to font CDNs (perf) ────────────────── --}}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+
+    {{!-- ── Stylesheet ────────────────────────────────────── --}}
+    <link rel="stylesheet" type="text/css" href="{{asset "built/cipher.min.css"}}" />
+
+    {{!-- ── Theme bootstrap (set before paint, no flash) ──── --}}
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("cipher-theme");
+                var defaultMode = "{{@custom.default_mode}}";
+                var initial;
+                if (saved) {
+                    initial = saved;
+                } else if (defaultMode && defaultMode.indexOf("LIGHT") === 0) {
+                    initial = "light";
+                } else if (defaultMode && defaultMode.indexOf("DARK") === 0) {
+                    initial = "dark";
+                } else {
+                    initial = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+                }
+                document.documentElement.setAttribute("data-theme", initial);
+            } catch (e) {
+                document.documentElement.setAttribute("data-theme", "light");
+            }
+        })();
+    </script>
+
+    {{ghost_head}}
+</head>
+
+<body class="{{body_class}}">
+
+    <a class="skip-link" href="#main">// SKIP TO TRANSMISSION</a>
+
+    {{!-- ── MASTHEAD (sole top chrome) ────────────────────── --}}
+    {{> "components/masthead"}}
+
+    {{!-- ── PAGE ──────────────────────────────────────────── --}}
+    <main id="main" class="page-main shell shell--content">
+        {{{body}}}
+    </main>
+
+    {{!-- ── FOOTER ────────────────────────────────────────── --}}
+    {{> "components/footer"}}
+
+    {{!-- ── MODAL: SEARCH ─────────────────────────────────── --}}
+    {{> "components/search-modal"}}
+
+    {{!-- ── ANIMATED GRAIN (top overlay, pointer-events: none) ── --}}
+    {{> "components/grain"}}
+
+    {{!-- ── Global post index (powers search from any page) ──
+         Hidden <a> per post — Ghost's canonical {{url}} pattern.
+         JS scrapes href + data-attrs instead of parsing JSON,
+         which avoids title-quote / context-switching footguns. --}}
+    <div id="cipher-search-index" hidden style="display:none" aria-hidden="true">
+        {{#get "posts" limit="100" include="tags"}}
+            {{#foreach posts}}
+                <a href="{{url}}"
+                   data-title="{{title}}"
+                   data-channel="{{#if primary_tag}}{{primary_tag.slug}}{{/if}}"
+                   data-date="{{date published_at format="YYYY.MM.DD"}}"></a>
+            {{/foreach}}
+        {{/get}}
+    </div>
+
+    {{!-- ── SCRIPTS ───────────────────────────────────────── --}}
+    <script src="{{asset "built/cipher.min.js"}}" defer></script>
+
+    {{ghost_foot}}
+</body>
+</html>

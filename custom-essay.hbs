@@ -1,0 +1,37 @@
+{{!< default}}
+
+{{#post}}
+
+<article class="post post--essay" data-tx="{{id}}" data-channel="log">
+
+    <header class="post-head" style="text-align: center;">
+        <div class="post-head__meta" style="justify-content: center;">
+            <span class="post-head__tx">TX.{{date published_at format="YYMMDD"}}</span>
+            <span aria-hidden="true">·</span>
+            <span class="post-head__channel">LOG · ESSAY</span>
+        </div>
+
+        <h1 class="post-head__title" style="max-width: 18ch; margin-inline: auto;">{{title}}</h1>
+
+        {{#if custom_excerpt}}
+            <p class="post-head__excerpt" style="margin-inline: auto;">{{custom_excerpt}}</p>
+        {{/if}}
+
+        <hr style="width: 80px; margin: var(--sp-8) auto; background: var(--accent); height: 2px;" />
+    </header>
+
+    <div class="post-body prose" style="margin-inline: auto; max-width: var(--max-prose);">
+        {{content}}
+    </div>
+
+    <div class="post-tail">
+        {{> "components/end-of-tx"}}
+
+        <section class="section">
+            {{> "components/newsletter"}}
+        </section>
+    </div>
+
+</article>
+
+{{/post}}

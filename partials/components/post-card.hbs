@@ -1,0 +1,54 @@
+{{!--
+    Post card · variants chosen by primary_tag.slug
+       essay  → card--log
+       frame  → card--frame (feature image becomes blurred poster bg)
+       *      → card--protocol (default)
+    Override with {{> "components/post-card" variant="log"}}
+--}}
+
+{{#match primary_tag.slug "===" "essay"}}
+    <article class="card card--log" data-channel="log">
+        <a class="card__link" href="{{url}}" aria-label="{{title}}"></a>
+        <header class="card__header">
+            {{#if @custom.show_tx_numbers}}<span class="card__tx">TX.{{date published_at format="YYMMDD"}}</span>{{/if}}
+            <span class="card__channel">LOG · ESSAY</span>
+            {{^has visibility="public"}}{{> "icons/lock"}}{{/has}}
+        </header>
+        <h2 class="card__title">{{title}}</h2>
+        <p class="card__footer">{{date published_at format="YYYY.MM.DD"}}</p>
+    </article>
+{{else}}
+{{#match primary_tag.slug "===" "frame"}}
+    <article class="card card--frame{{#unless feature_image}} card--frame--bare{{/unless}}" data-channel="frame"
+        {{#if feature_image}}style="--card-bg: url('{{img_url feature_image size="m"}}');"{{/if}}>
+        <a class="card__link" href="{{url}}" aria-label="{{title}}"></a>
+        <header class="card__header">
+            <span class="card__tx">FRAME.{{date published_at format="YYMMDD"}}</span>
+            {{^has visibility="public"}}{{> "icons/lock"}}{{/has}}
+        </header>
+        <h2 class="card__title">{{title}}</h2>
+    </article>
+{{else}}
+    <article class="card card--protocol" data-channel="protocol">
+        <a class="card__link" href="{{url}}" aria-label="{{title}}"></a>
+        <header class="card__header">
+            {{#if @custom.show_tx_numbers}}<span class="card__tx">TX.{{date published_at format="YYMMDD"}}</span>{{/if}}
+            {{#if primary_tag}}<span class="card__channel">{{primary_tag.name}}</span>{{/if}}
+            {{^has visibility="public"}}{{> "icons/lock"}}{{/has}}
+            <span class="card__read">{{reading_time minute=(t "1 min read") minutes=(t "% min read")}}</span>
+        </header>
+        <h2 class="card__title">{{title}}</h2>
+        {{#if custom_excerpt}}
+            <p class="card__excerpt">{{custom_excerpt}}</p>
+        {{else}}
+            <p class="card__excerpt">{{excerpt words="24"}}</p>
+        {{/if}}
+        <footer class="card__footer">
+            <span>{{date published_at format="YYYY.MM.DD"}}</span>
+            <span class="read-btn">
+                {{t "Read"}} <span class="read-btn__arrow">→</span>
+            </span>
+        </footer>
+    </article>
+{{/match}}
+{{/match}}

@@ -1,0 +1,54 @@
+<header class="masthead">
+    {{> "components/marquee"}}
+    <div class="shell masthead__inner">
+
+        <a class="brand" href="{{@site.url}}" rel="home">
+            <span class="brand__mark" aria-hidden="true"></span>
+            <span class="brand__name">{{#if @site.title}}{{@site.title}}{{else}}CIPHER{{/if}}</span>
+            {{#if @custom.site_motto}}
+                <span class="brand__motto">{{@custom.site_motto}}</span>
+            {{/if}}
+        </a>
+
+        <nav class="masthead__nav" aria-label="Primary">
+            {{navigation}}
+        </nav>
+
+        <div class="masthead__actions">
+            <button class="search-trigger" data-search-open type="button" aria-label="{{t "Open search"}}">
+                <span aria-hidden="true">⌖</span>
+                <span class="is-compact-up">SEARCH</span>
+                <span class="search-trigger__kbd is-wide-up" aria-hidden="true">⌘K</span>
+            </button>
+            {{#if @site.members_enabled}}
+                {{#if @member}}
+                    <a class="portal-trigger" href="#/portal/account" data-portal="account" aria-label="{{t "Account"}}">
+                        <span class="is-compact-up">{{t "Account"}}</span>
+                        <span class="is-mobile-only" aria-hidden="true">◉</span>
+                    </a>
+                {{else}}
+                    <a class="portal-trigger" href="#/portal/signin" data-portal="signin" aria-label="{{t "Sign in"}}">
+                        <span class="is-compact-up">{{t "Sign in"}}</span>
+                        <span class="is-mobile-only" aria-hidden="true">◎</span>
+                    </a>
+                {{/if}}
+            {{/if}}
+            <button class="theme-toggle" data-theme-toggle type="button" aria-label="{{t "Toggle color theme"}}">
+                <span class="theme-toggle__icon" aria-hidden="true"></span>
+            </button>
+            <button class="masthead__menu" data-nav-open type="button" aria-label="{{t "Open menu"}}">
+                <span aria-hidden="true">☰</span>
+            </button>
+        </div>
+
+    </div>
+</header>
+
+{{!-- Mobile nav overlay --}}
+<div class="nav-overlay" data-nav-overlay aria-hidden="true">
+    <button class="nav-overlay__close" data-nav-close type="button">✕ {{t "Close"}}</button>
+    <nav class="nav-overlay__list" aria-label="Mobile primary">
+        {{navigation}}
+        {{navigation type="secondary"}}
+    </nav>
+</div>

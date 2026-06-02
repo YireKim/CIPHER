@@ -1,0 +1,83 @@
+/* ─────────────────────────────────────────────────────
+ * 03-components/dossier.css
+ *
+ *   Floating marginalia, not a card. No outer border, no
+ *   dark inverted head bar — just a mono `// DOSSIER` label
+ *   and metadata rows that breathe in the right margin of
+ *   the post page.
+ * ───────────────────────────────────────────────────── */
+
+.dossier {
+    font-family: var(--ff-mono);
+    font-size: var(--fs-sm);
+    letter-spacing: var(--ls-wide);
+}
+
+.dossier__head {
+    font-size: var(--fs-xs);
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+    color: var(--mute);
+    padding-bottom: var(--sp-3);
+    margin-bottom: var(--sp-2);
+    border-bottom: 1px solid var(--rule-soft);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+}
+.dossier__head::before {
+    content: "//";
+    color: var(--accent-3);
+    font-weight: var(--fw-bold);
+}
+
+.dossier__body { display: grid; }
+
+.dossier__row {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: var(--sp-3);
+    padding-block: var(--sp-3);
+    border-bottom: 1px dashed var(--rule-hair);
+}
+.dossier__row:last-child { border-bottom: 0; }
+
+.dossier__label {
+    color: var(--mute);
+    text-transform: uppercase;
+    letter-spacing: var(--ls-mono);
+    font-size: var(--fs-xs);
+}
+
+.dossier__value {
+    color: var(--ink);
+    font-family: var(--ff-body);
+    letter-spacing: var(--ls-normal);
+    overflow-wrap: anywhere;
+}
+.dossier__value a {
+    color: var(--ink);
+    border-bottom: 1px solid var(--accent);
+}
+.dossier__value a:hover { background: var(--accent); color: var(--accent-ink); }
+
+/* Inline variant for top-of-card metadata */
+.dossier--inline {
+    border: 0;
+    background: transparent;
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--sp-4);
+    font-size: var(--fs-xs);
+    color: var(--mute);
+    text-transform: uppercase;
+    letter-spacing: var(--ls-mono);
+}
+.dossier--inline .dossier__head { display: none; }
+.dossier--inline .dossier__body { display: contents; }
+.dossier--inline .dossier__row {
+    grid-template-columns: auto auto;
+    padding: 0;
+    border: 0;
+    gap: var(--sp-2);
+}

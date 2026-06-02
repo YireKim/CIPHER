@@ -1,0 +1,122 @@
+/* ─────────────────────────────────────────────────────
+ * 02-layouts/post.css
+ *
+ *   Single post layout. Body locks at `--max-prose` (720px,
+ *   Bringhurst's 45-75ch sweet spot) and is **viewport-centered**
+ *   — empty space on BOTH flanks.
+ *
+ *   No marginalia at any breakpoint — head / body / tail
+ *   stack in a single centered column.
+ * ───────────────────────────────────────────────────── */
+
+.post {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(var(--max-prose), 100%) minmax(0, 1fr);
+    grid-template-areas:
+        ".    head  ."
+        ".    body  ."
+        ".    tail  .";
+    row-gap: var(--sp-10);
+}
+
+.post-head { grid-area: head; }
+.post-body { grid-area: body; }
+.post-tail { grid-area: tail; }
+
+/* ── Visual template — gallery-wide body ─────────
+   FRAME posts use the feature image as a /tag/frame/
+   card background, so inside the post itself we widen
+   the body to a gallery canvas. Title stays prose-wide
+   for readability. */
+.post--visual {
+    grid-template-columns: minmax(0, 1fr) min(var(--max-content), 100%) minmax(0, 1fr);
+}
+.post--visual .post-head__title {
+    max-width: var(--max-prose);
+}
+@media (--wide-up) {
+    .post--visual {
+        grid-template-columns: minmax(0, 1fr) min(var(--max-wide), 100%) minmax(0, 1fr);
+    }
+}
+
+@media (--wide-up) {
+    .post { row-gap: var(--sp-16); }
+}
+
+@media (--ultrawide-up) {
+    .post-head__title { font-size: var(--fs-mega); line-height: 0.9; }
+}
+
+/* ── Post head — title block ──────────────────── */
+.post-head__meta {
+    font-family: var(--ff-mono);
+    font-size: var(--fs-sm);
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+    color: var(--mute);
+    margin-bottom: var(--sp-4);
+    display: flex;
+    gap: var(--sp-4);
+    flex-wrap: wrap;
+}
+.post-head__meta > * { display: inline-flex; align-items: center; gap: var(--sp-2); }
+.post-head__title {
+    font-size: var(--fs-3xl);
+    margin-bottom: var(--sp-6);
+}
+.post-head__excerpt {
+    font-size: var(--fs-lg);
+    color: var(--mute);
+    max-width: var(--max-prose);
+    margin-bottom: var(--sp-8);
+}
+
+/* ── Feature image — bleeds beyond the grid ──── */
+.post-head__feature {
+    margin-block: var(--sp-12) var(--sp-16);
+}
+.post-head__feature img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.post-head__feature figcaption {
+    max-width: var(--max-prose);
+    margin: var(--sp-3) auto 0;
+    text-align: center;
+    font-family: var(--ff-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--ls-mono);
+    color: var(--mute);
+    text-transform: uppercase;
+}
+
+/* Compact+: break out beyond the prose column so the feature
+   image lands on a wider canvas, viewport-centered. */
+@media (--compact-up) {
+    .post-head__feature {
+        width: min(calc(100vw - 40px), var(--max-content));
+        margin-left: 50%;
+        transform: translateX(-50%);
+    }
+}
+@media (--wide-up) {
+    .post-head__feature {
+        width: min(calc(100vw - 80px), 1400px);
+    }
+}
+@media (--ultrawide-up) {
+    .post-head__feature {
+        width: min(calc(100vw - 120px), var(--max-wide));
+    }
+}
+
+/* ── Post body prose ──────────────────────────── */
+.post-body {
+    font-size: var(--fs-base);
+    line-height: var(--lh-relaxed);
+}
+.post-body > * + * { margin-top: var(--sp-6); }
+.post-body h2 { margin-top: var(--sp-12); }
+.post-body h3 { margin-top: var(--sp-10); }

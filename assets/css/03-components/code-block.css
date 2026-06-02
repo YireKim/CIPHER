@@ -1,0 +1,80 @@
+/* ─────────────────────────────────────────────────────
+ * 03-components/code-block.css
+ * Terminal-styled pre blocks with optional language label + copy
+ * ───────────────────────────────────────────────────── */
+
+pre {
+    margin-block: var(--sp-8);
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    font-family: var(--ff-mono);
+    font-size: var(--fs-sm);
+    line-height: var(--lh-normal);
+    overflow-x: auto;
+    position: relative;
+}
+
+pre code {
+    background: transparent;
+    padding: var(--sp-4) var(--sp-6);
+    display: block;
+    font-size: inherit;
+    white-space: pre;
+}
+
+/* Ghost wraps pre in .kg-code-card optionally; we also support raw <pre> */
+.kg-code-card { margin-block: var(--sp-8); }
+
+/* Custom: wrap pre with a header via JS or HBS helper */
+.codeblock {
+    margin-bottom: var(--sp-4);
+    margin-top: var(--sp-8);
+    border: 1px solid var(--rule);
+    background: var(--paper-2);
+}
+
+.codeblock__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--sp-2) var(--sp-4);
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--ff-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+}
+.codeblock__lang::before { content: "▼ "; color: var(--accent); }
+.codeblock__file { color: rgba(255,255,255,0.6); margin-left: var(--sp-3); }
+
+.codeblock__copy {
+    font-family: var(--ff-mono);
+    font-size: var(--fs-xs);
+    color: var(--paper);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 2px var(--sp-3);
+    transition: background var(--t-fast), color var(--t-fast);
+    text-transform: uppercase;
+    letter-spacing: var(--ls-mono);
+}
+.codeblock__copy:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.codeblock__copy[data-state="copied"]::before { content: "✓ "; }
+
+.codeblock pre {
+    margin: 0;
+    border: 0;
+    background: transparent;
+}
+
+/* Line numbers (CSS counter on <code> with .ln class on each line) */
+.codeblock--lined pre code {
+    counter-reset: ln;
+}
+.codeblock--lined .ln::before {
+    counter-increment: ln;
+    content: counter(ln, decimal-leading-zero);
+    color: var(--mute);
+    padding-right: var(--sp-4);
+    user-select: none;
+}

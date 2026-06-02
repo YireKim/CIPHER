@@ -1,0 +1,321 @@
+/* ─────────────────────────────────────────────────────
+ * 02-layouts/colophon.css
+ *
+ *   The page about the page.
+ *
+ *   Editorial-style colophon: manifesto + type specimens
+ *   + ACID palette swatches + cited influences + spec
+ *   sheet. The rest of the site is quiet; here it is
+ *   allowed to be loud.
+ * ───────────────────────────────────────────────────── */
+
+.colophon {
+    display: grid;
+    gap: var(--sp-24);
+    grid-template-columns: 1fr;
+    padding-bottom: var(--sp-32);
+}
+
+.colophon__section {
+    display: grid;
+    gap: var(--sp-8);
+}
+
+/* Section label — mono grammar matching the rest of the site. */
+.colophon__label {
+    font-family: var(--ff-mono);
+    font-size: var(--fs-sm);
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+    color: var(--mute);
+    padding-bottom: var(--sp-3);
+    border-bottom: 1px solid var(--rule);
+    margin: 0;
+}
+
+/* ── 1 · MANIFESTO ──────────────────────────────── */
+
+.colophon__manifesto {
+    max-width: var(--max-prose);
+    font-size: var(--fs-lg);
+    line-height: var(--lh-relaxed);
+}
+.colophon__manifesto > * + * { margin-top: var(--sp-6); }
+
+/* ── 2 · TYPE SPECIMENS ─────────────────────────── */
+
+.colophon__type {
+    display: grid;
+    gap: 0;
+}
+
+.specimen {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--sp-8);
+    padding-block: var(--sp-12);
+    border-top: 1px solid var(--rule-hair);
+    align-items: end;
+}
+.specimen:first-of-type {
+    border-top: 0;
+    padding-top: var(--sp-4);
+}
+
+.specimen__glyph {
+    font-size: clamp(7rem, 16vw, 16rem);
+    line-height: 0.82;
+    letter-spacing: var(--ls-tight);
+    color: var(--ink);
+    overflow: hidden;
+}
+
+.specimen--display .specimen__glyph {
+    font-family: var(--ff-display);
+    font-weight: var(--fw-black);
+    font-variation-settings: "wdth" var(--display-width);
+}
+.specimen--body .specimen__glyph {
+    font-family: var(--ff-body);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--ls-snug);
+}
+.specimen--mono .specimen__glyph {
+    font-family: var(--ff-mono);
+    font-weight: var(--fw-bold);
+    color: var(--accent-3);
+}
+
+.specimen__meta {
+    display: grid;
+    gap: var(--sp-4);
+    padding-top: var(--sp-4);
+    border-top: 1px solid var(--rule);
+}
+
+.specimen__name {
+    font-family: var(--ff-display);
+    font-size: var(--fs-2xl);
+    font-weight: var(--fw-bold);
+    line-height: 1;
+    letter-spacing: var(--ls-snug);
+    font-variation-settings: "wdth" var(--display-width);
+}
+
+.specimen__roles {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--sp-3) var(--sp-6);
+    font-family: var(--ff-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+    margin: 0;
+}
+.specimen__roles > div {
+    display: grid;
+    gap: 2px;
+}
+.specimen__roles dt {
+    color: var(--mute);
+    font-weight: var(--fw-regular);
+}
+.specimen__roles dd {
+    margin: 0;
+    color: var(--ink);
+    font-weight: var(--fw-medium);
+}
+
+.specimen__set {
+    margin-top: var(--sp-2);
+    font-size: var(--fs-base);
+    color: var(--steel);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+.specimen--display .specimen__set {
+    font-family: var(--ff-display);
+    font-size: var(--fs-2xl);
+    line-height: 0.95;
+    color: var(--ink);
+    font-variation-settings: "wdth" var(--display-width);
+}
+.specimen--body .specimen__set {
+    font-family: var(--ff-body);
+    font-size: var(--fs-lg);
+    color: var(--ink);
+}
+.specimen--mono .specimen__set {
+    font-family: var(--ff-mono);
+    font-size: var(--fs-sm);
+    letter-spacing: var(--ls-wide);
+}
+
+@media (--compact-up) {
+    .specimen {
+        grid-template-columns: 1.1fr 1fr;
+        gap: var(--sp-12);
+    }
+    .specimen__meta { padding-top: 0; border-top: 0; }
+    .specimen__roles { grid-template-columns: repeat(2, max-content); gap: var(--sp-4) var(--sp-10); }
+}
+
+/* ── 3 · ACID PALETTE ───────────────────────────── */
+
+.palette {
+    display: grid;
+    gap: var(--sp-3);
+    grid-template-columns: repeat(2, 1fr);
+}
+@media (--compact-up) {
+    .palette { grid-template-columns: repeat(4, 1fr); gap: var(--sp-4); }
+}
+
+.swatch {
+    margin: 0;
+    aspect-ratio: 4 / 5;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    border: 1px solid var(--rule);
+    overflow: hidden;
+}
+
+.swatch__chip {
+    /* Chips render the canonical LIGHT-mode hex regardless of current theme.
+       The colophon documents the system as an artifact, not as a skin. */
+    box-shadow: inset 0 0 0 1px rgba(20, 18, 16, 0.12);
+}
+
+.swatch figcaption {
+    display: grid;
+    gap: 2px;
+    padding: var(--sp-3) var(--sp-4);
+    font-family: var(--ff-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+    background: var(--paper);
+    color: var(--ink);
+    border-top: 1px solid var(--rule);
+}
+.swatch__role { color: var(--mute); }
+.swatch__name { font-weight: var(--fw-bold); color: var(--ink); }
+.swatch__hex {
+    font-size: var(--fs-sm);
+    color: var(--ink);
+    letter-spacing: var(--ls-wide);
+    display: flex;
+    align-items: baseline;
+    gap: var(--sp-2);
+}
+.swatch__hex b {
+    color: var(--mute);
+    font-weight: var(--fw-regular);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--ls-mono);
+}
+.swatch__hex--alt { color: var(--steel); }
+
+.swatch--paper  .swatch__chip { background: #FFFBEA; }
+.swatch--ink    .swatch__chip { background: #141210; }
+.swatch--accent .swatch__chip { background: #B6F500; }
+.swatch--signal .swatch__chip { background: #B84AEF; }
+
+.palette__note {
+    margin: 0;
+    color: var(--mute);
+    font-size: var(--fs-sm);
+    line-height: var(--lh-normal);
+    max-width: var(--max-prose);
+}
+
+/* ── 4 · REFERENCES ─────────────────────────────── */
+
+.refs {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0;
+}
+
+.ref {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: var(--sp-6);
+    padding-block: var(--sp-8);
+    border-bottom: 1px solid var(--rule-hair);
+    align-items: start;
+}
+.ref:last-child { border-bottom: 0; }
+
+.ref__num {
+    font-family: var(--ff-mono);
+    font-size: var(--fs-lg);
+    color: var(--mute);
+    letter-spacing: var(--ls-mono);
+    line-height: 1;
+    padding-top: 4px;
+}
+
+.ref__title {
+    font-family: var(--ff-display);
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-semibold);
+    line-height: 1.05;
+    letter-spacing: var(--ls-snug);
+    font-variation-settings: "wdth" var(--display-width);
+}
+
+.ref__by {
+    margin-top: var(--sp-2);
+    font-family: var(--ff-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+    color: var(--mute);
+}
+
+.ref__role {
+    margin: var(--sp-4) 0 0;
+    color: var(--steel);
+    font-size: var(--fs-base);
+    line-height: var(--lh-normal);
+    max-width: 56ch;
+}
+
+@media (--compact-up) {
+    .ref { grid-template-columns: 120px 1fr; gap: var(--sp-10); }
+    .ref__num { font-size: var(--fs-xl); }
+}
+
+/* ── 5 · SPEC SHEET ─────────────────────────────── */
+
+.colophon__section--spec .dossier {
+    max-width: var(--max-prose);
+}
+
+/* ── 6 · END LINE ───────────────────────────────── */
+
+.colophon__end {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--sp-4);
+    padding-top: var(--sp-6);
+    border-top: 1px solid var(--rule);
+    font-family: var(--ff-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+    color: var(--mute);
+}
+
+.colophon__end-barcode {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-3);
+    color: var(--ink);
+}
+.colophon__end-barcode .barcode { height: 18px; width: 96px; }

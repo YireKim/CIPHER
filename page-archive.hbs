@@ -1,0 +1,31 @@
+{{!< default}}
+
+<section class="page">
+
+    <header class="page-head">
+        <p class="page-head__kicker">// FULL_ARCHIVE</p>
+        <h1 class="page-head__title">Archive</h1>
+        <p class="page-head__desc">전체 송신 기록 — Every transmission, chronological.</p>
+    </header>
+
+    {{#get "posts" limit="100" include="tags,authors" as |all|}}
+        {{#foreach all}}
+            {{!-- Year boundary marker via Handlebars helper-less approach: render flat list, group via JS or accept flat list --}}
+        {{/foreach}}
+
+        <div class="archive-year">
+            <div class="archive-year__label">ALL</div>
+            <div class="archive-list">
+                {{#foreach all}}
+                    <a class="archive-row" href="{{url}}">
+                        <span class="archive-row__date">{{date published_at format="MM.DD"}}</span>
+                        <span class="archive-row__title">{{title}}</span>
+                        <span class="archive-row__channel">{{#if primary_tag}}{{primary_tag.slug}}{{/if}}</span>
+                        <span class="archive-row__year">{{date published_at format="YYYY"}}</span>
+                    </a>
+                {{/foreach}}
+            </div>
+        </div>
+    {{/get}}
+
+</section>

@@ -1,0 +1,41 @@
+/* ─────────────────────────────────────────────────────
+ * 03-components/pull-quote.css
+ * Override of the base <blockquote>
+ * ───────────────────────────────────────────────────── */
+
+.pullquote {
+    margin-block: var(--sp-12);
+    padding-left: var(--sp-6);
+    border-left: 4px solid var(--accent);
+    font-family: var(--ff-display);
+    font-weight: var(--fw-bold);
+    font-size: var(--fs-2xl);
+    line-height: var(--lh-snug);
+    letter-spacing: var(--ls-snug);
+    color: var(--ink);
+}
+.pullquote:lang(ko) {
+    font-family: var(--ff-body);
+    font-weight: var(--fw-bold);
+}
+
+.pullquote cite {
+    display: block;
+    margin-top: var(--sp-4);
+    font-family: var(--ff-mono);
+    font-size: var(--fs-sm);
+    font-style: normal;
+    font-weight: var(--fw-regular);
+    color: var(--mute);
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+}
+.pullquote cite::before { content: "— "; color: var(--accent); }
+
+.pullquote--center {
+    border-left: 0;
+    text-align: center;
+    padding: var(--sp-8) 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+}

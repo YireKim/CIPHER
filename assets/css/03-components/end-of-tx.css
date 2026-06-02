@@ -1,0 +1,31 @@
+/* ─────────────────────────────────────────────────────
+ * 03-components/end-of-tx.css
+ * Transmission terminator block
+ * ───────────────────────────────────────────────────── */
+
+.end-of-tx {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-2);
+    padding-block: var(--sp-6);
+    margin-block: var(--sp-8);
+    border-top: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+    text-align: center;
+    font-family: var(--ff-mono);
+    font-size: var(--fs-sm);
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+    color: var(--mute);
+}
+
+.end-of-tx__label::before {
+    content: "◼ ";
+    color: var(--signal);
+}
+
+.end-of-tx__meta {
+    font-size: var(--fs-xs);
+    color: var(--mute);
+}

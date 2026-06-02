@@ -1,0 +1,13 @@
+<li class="post-row">
+    <a class="post-row__link" href="{{url}}">
+        <span class="post-row__date">{{date published_at format="YYYY.MM.DD"}}</span>
+        <span class="post-row__channel">
+            {{#if primary_tag}}{{primary_tag.name}}{{else}}TX{{/if}}
+        </span>
+        <span class="post-row__title">
+            {{title}}
+            {{^has visibility="public"}}{{> "icons/lock"}}{{/has}}
+        </span>
+        <span class="post-row__read">{{reading_time minute=(t "1 min read") minutes=(t "% min read")}}</span>
+    </a>
+</li>

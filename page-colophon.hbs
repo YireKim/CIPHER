@@ -1,0 +1,215 @@
+{{!< default}}
+
+{{#post}}
+<article class="colophon">
+
+    {{!-- ── HEAD ───────────────────────────────────── --}}
+    <header class="page-head">
+        <p class="page-head__kicker">// COLOPHON · SYS_VER_CIPHER-{{#if @custom.theme_version}}{{@custom.theme_version}}{{else}}1.0{{/if}}</p>
+        <h1 class="page-head__title">Colophon</h1>
+        <p class="page-head__desc">
+            A page about the page — typefaces, color, references, build.
+        </p>
+    </header>
+
+    {{!-- ── 1 · MANIFESTO ──────────────────────────── --}}
+    <section class="colophon__section">
+        <p class="colophon__label">// MANIFESTO</p>
+        <div class="page-body prose colophon__manifesto">
+            {{#if content}}
+                {{content}}
+            {{else}}
+                <p>
+                    CIPHER는 제 개인적인 취향을 듬뿍 담아 만든 테마입니다.
+                </p>
+                <p>
+                    brutalist editorial magazine, cyberpunk, sci-fi 등 그래픽 요소에서 영감을 받아 구성했습니다.
+                </p>
+            {{/if}}
+        </div>
+    </section>
+
+    {{!-- ── 2 · TYPEFACES ──────────────────────────── --}}
+    <section class="colophon__section">
+        <p class="colophon__label">// TYPEFACES_IN_USE · 03</p>
+
+        <div class="colophon__type">
+
+            <article class="specimen specimen--display">
+                <div class="specimen__glyph" aria-hidden="true">Aa</div>
+                <div class="specimen__meta">
+                    <div class="specimen__name">Big Shoulders Display</div>
+                    <dl class="specimen__roles">
+                        <div><dt>DESIGNER</dt><dd>Patric King</dd></div>
+                        <div><dt>YEAR</dt><dd>2018</dd></div>
+                        <div><dt>ROLE</dt><dd>DISPLAY · H1 · H2</dd></div>
+                        <div><dt>SOURCE</dt><dd>Google Fonts</dd></div>
+                    </dl>
+                    <div class="specimen__set">ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789</div>
+                </div>
+            </article>
+
+            <article class="specimen specimen--body">
+                <div class="specimen__glyph" aria-hidden="true">가나</div>
+                <div class="specimen__meta">
+                    <div class="specimen__name">Pretendard Variable</div>
+                    <dl class="specimen__roles">
+                        <div><dt>DESIGNER</dt><dd>orioncactus</dd></div>
+                        <div><dt>YEAR</dt><dd>2021</dd></div>
+                        <div><dt>ROLE</dt><dd>BODY · UI · 한 / EN</dd></div>
+                        <div><dt>SOURCE</dt><dd>open-source</dd></div>
+                    </dl>
+                    <div class="specimen__set">가나다라마바사아자차 ABCDEFGHIJ 0123456789</div>
+                </div>
+            </article>
+
+            <article class="specimen specimen--mono">
+                <div class="specimen__glyph" aria-hidden="true">{ }</div>
+                <div class="specimen__meta">
+                    <div class="specimen__name">JetBrains Mono</div>
+                    <dl class="specimen__roles">
+                        <div><dt>DESIGNER</dt><dd>P. Nurullin · K. Bulenkov</dd></div>
+                        <div><dt>YEAR</dt><dd>2020</dd></div>
+                        <div><dt>ROLE</dt><dd>LABEL · CODE · META</dd></div>
+                        <div><dt>SOURCE</dt><dd>Google Fonts</dd></div>
+                    </dl>
+                    <div class="specimen__set">// TX.0001 → [a-z0-9] {} () != => 01 02 03</div>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    {{!-- ── 3 · ACID PALETTE ───────────────────────── --}}
+    <section class="colophon__section">
+        <p class="colophon__label">// COLOR_TOKENS · ACID_60_30_10</p>
+
+        <div class="palette">
+            <figure class="swatch swatch--paper">
+                <div class="swatch__chip"></div>
+                <figcaption>
+                    <span class="swatch__role">60% · SURFACE</span>
+                    <span class="swatch__name">--paper</span>
+                    <span class="swatch__hex"><b>LT</b> #FFFBEA</span>
+                    <span class="swatch__hex swatch__hex--alt"><b>DK</b> #0B0B0B</span>
+                </figcaption>
+            </figure>
+
+            <figure class="swatch swatch--ink">
+                <div class="swatch__chip"></div>
+                <figcaption>
+                    <span class="swatch__role">CONTRAST · INK</span>
+                    <span class="swatch__name">--ink</span>
+                    <span class="swatch__hex"><b>LT</b> #141210</span>
+                    <span class="swatch__hex swatch__hex--alt"><b>DK</b> #F5F1DC</span>
+                </figcaption>
+            </figure>
+
+            <figure class="swatch swatch--accent">
+                <div class="swatch__chip"></div>
+                <figcaption>
+                    <span class="swatch__role">30% · BRAND</span>
+                    <span class="swatch__name">--accent</span>
+                    <span class="swatch__hex"><b>LT</b> #B6F500</span>
+                    <span class="swatch__hex swatch__hex--alt"><b>DK</b> #B6F500</span>
+                </figcaption>
+            </figure>
+
+            <figure class="swatch swatch--signal">
+                <div class="swatch__chip"></div>
+                <figcaption>
+                    <span class="swatch__role">10% · SIGNAL</span>
+                    <span class="swatch__name">--signal</span>
+                    <span class="swatch__hex"><b>LT</b> #B84AEF</span>
+                    <span class="swatch__hex swatch__hex--alt"><b>DK</b> #C04FFF</span>
+                </figcaption>
+            </figure>
+        </div>
+
+        <p class="palette__note">
+            - Cream 60 · Lime 30 · Plum 10.
+        </p>
+    </section>
+
+    {{!-- ── 4 · INFLUENCES ─────────────────────────── --}}
+    <section class="colophon__section">
+        <p class="colophon__label">// INFLUENCES_CITED</p>
+
+        <ol class="refs">
+            <li class="ref">
+                <div class="ref__num">01</div>
+                <div class="ref__body">
+                    <div class="ref__title">Marathon (2025)</div>
+                    <div class="ref__by">Joseph Cross · Creative Direction · Bungie</div>
+                    <p class="ref__role">
+                        Source of the decorative grammar — `//` 모노 라벨, 시퀀스 넘버,
+                        텔레메트리 스트립, SYS_VER 표기. 게임 UI를 출판물의 활자 시스템으로
+                        번역했다.
+                    </p>
+                </div>
+            </li>
+
+            <li class="ref">
+                <div class="ref__num">02</div>
+                <div class="ref__body">
+                    <div class="ref__title">Brutalist editorial magazines</div>
+                    <div class="ref__by">Émigré · The Face · Ray Gun (1990s)</div>
+                    <p class="ref__role">
+                        비대칭 그리드, condensed display 활자, 거친 룰. 페이지를 격자에
+                        맞추는 대신 격자를 페이지 위에 그리는 방식.
+                    </p>
+                </div>
+            </li>
+        </ol>
+    </section>
+
+    {{!-- ── 5 · SPEC SHEET ─────────────────────────── --}}
+    <section class="colophon__section colophon__section--spec">
+        <p class="colophon__label">// SPEC_SHEET</p>
+
+        <div class="dossier">
+            <div class="dossier__body">
+                <div class="dossier__row">
+                    <span class="dossier__label">CMS</span>
+                    <span class="dossier__value">Ghost · <a href="https://ghost.org/" rel="noopener">ghost.org</a></span>
+                </div>
+                <div class="dossier__row">
+                    <span class="dossier__label">THEME</span>
+                    <span class="dossier__value">CIPHER {{#if @custom.theme_version}}{{@custom.theme_version}}{{else}}1.0{{/if}}</span>
+                </div>
+                <div class="dossier__row">
+                    <span class="dossier__label">STACK</span>
+                    <span class="dossier__value">Handlebars · PostCSS · Gulp</span>
+                </div>
+                <div class="dossier__row">
+                    <span class="dossier__label">FONTS</span>
+                    <span class="dossier__value">Pretendard · Big Shoulders Display · JetBrains Mono</span>
+                </div>
+                <div class="dossier__row">
+                    <span class="dossier__label">SERIAL</span>
+                    <span class="dossier__value">{{#if @custom.sys_serial}}{{@custom.sys_serial}}{{else}}SN.0001-CIPHER{{/if}}</span>
+                </div>
+                <div class="dossier__row">
+                    <span class="dossier__label">HOST</span>
+                    <span class="dossier__value"><a href="{{@site.url}}">{{@site.url}}</a></span>
+                </div>
+                <div class="dossier__row">
+                    <span class="dossier__label">SOURCE</span>
+                    <span class="dossier__value">{{@site.title}}, all rights reserved · MIT (theme)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{!-- ── END OF TRANSMISSION ────────────────────── --}}
+    <footer class="colophon__end">
+        <span class="colophon__end-barcode">
+            {{> "decorative/barcode"}}
+            <span>{{#if @custom.sys_serial}}{{@custom.sys_serial}}{{else}}SN.0001-CIPHER{{/if}}</span>
+        </span>
+        <span>// END_OF_COLOPHON</span>
+        <span>{{date now format="YYYY.MM.DD"}}</span>
+    </footer>
+
+</article>
+{{/post}}

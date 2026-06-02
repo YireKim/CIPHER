@@ -1,0 +1,51 @@
+/* ─────────────────────────────────────────────────────
+ * 03-components/pagination.css
+ * ───────────────────────────────────────────────────── */
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    padding-block: var(--sp-10);
+    border-top: 1px solid var(--rule);
+    font-family: var(--ff-mono);
+    font-size: var(--fs-sm);
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+}
+
+.pagination__link {
+    color: var(--ink);
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--t-fast), color var(--t-fast);
+}
+.pagination__link:hover { border-bottom-color: var(--accent); }
+.pagination__link[aria-disabled="true"] { color: var(--mute); pointer-events: none; }
+
+.pagination__current {
+    color: var(--mute);
+}
+
+.pagination__pages {
+    display: none;
+    gap: var(--sp-3);
+}
+@media (--ultrawide-up) {
+    .pagination__pages { display: inline-flex; }
+}
+.pagination__page {
+    color: var(--mute);
+    border-bottom: 0;
+}
+.pagination__page:hover { color: var(--ink); }
+.pagination__page[aria-current="page"] {
+    color: var(--accent);
+    position: relative;
+    padding-left: var(--sp-3);
+}
+.pagination__page[aria-current="page"]::before {
+    content: "●";
+    position: absolute;
+    left: 0;
+}

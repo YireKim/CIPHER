@@ -1,0 +1,42 @@
+/* ─────────────────────────────────────────────────────
+ * 03-components/decorative.css
+ * Barcode + page-corner crop marks.
+ * All inline-SVG. Sized via attributes; recolored by currentColor.
+ * ───────────────────────────────────────────────────── */
+
+.barcode {
+    display: inline-block;
+    color: var(--ink);
+    height: 24px;
+    width: 120px;
+}
+.barcode__caption {
+    display: inline-block;
+    margin-left: var(--sp-3);
+    font-family: var(--ff-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--ls-mono);
+    color: var(--mute);
+}
+
+/* Page-corner crop marks (decorative anchors) */
+.page-crop {
+    position: relative;
+}
+.page-crop::before,
+.page-crop::after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border: 1px solid var(--rule);
+    pointer-events: none;
+}
+.page-crop::before {
+    top: 0; left: 0;
+    border-right: 0; border-bottom: 0;
+}
+.page-crop::after {
+    bottom: 0; right: 0;
+    border-left: 0; border-top: 0;
+}

@@ -1,0 +1,20 @@
+{{!< default}}
+
+<section class="tag" data-channel="protocol">
+
+    <header class="tag-head">
+        <p class="tag-head__channel">// CHANNEL · PROTOCOL</p>
+        <h1 class="tag-head__title">Protocol</h1>
+        <p class="tag-head__desc">개발 노트, 시스템 분석, 회고 그리고 코드.<br/>Engineering notes, system writeups, retrospectives.</p>
+        <p class="tag-head__count">{{pagination.total}} transmissions on file</p>
+    </header>
+
+    <div class="tag-list">
+        {{#foreach posts}}
+            {{> "components/post-card"}}
+        {{/foreach}}
+    </div>
+
+    {{> "components/pagination"}}
+
+</section>

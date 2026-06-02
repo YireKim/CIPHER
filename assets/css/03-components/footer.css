@@ -1,0 +1,46 @@
+/* ─────────────────────────────────────────────────────
+ * 03-components/footer.css
+ *
+ *   Print-style hairline footer. Just one rule across the
+ *   page with serial, a few links, and the copyright line.
+ *   No multi-column block — the masthead nav already covers
+ *   directory, and newsletter signup lives in post tails.
+ * ───────────────────────────────────────────────────── */
+
+.footer {
+    margin-top: clamp(32px, 4vw, 64px);
+    border-top: 1px solid var(--rule-soft);
+    background: var(--paper);
+}
+
+.footer__bottom {
+    padding-block: var(--sp-4);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-4) var(--sp-6);
+    flex-wrap: wrap;
+    font-family: var(--ff-mono);
+    font-size: var(--fs-xs);
+    color: var(--mute);
+    text-transform: uppercase;
+    letter-spacing: var(--ls-mono);
+}
+
+.footer__barcode {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+}
+
+.footer__links {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-4);
+}
+.footer__links a {
+    color: var(--mute);
+    border-bottom: 0;
+    transition: color var(--t-fast);
+}
+.footer__links a:hover { color: var(--ink); }
